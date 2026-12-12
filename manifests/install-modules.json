@@ -468,7 +468,8 @@
         "skills/remotion-video-creation",
         "skills/ui-demo",
         "skills/video-editing",
-        "skills/videodb"
+        "skills/videodb",
+        "skills/wan-video"
       ],
       "targets": [
         "claude",
