@@ -25,7 +25,7 @@ function test(name, fn) {
   }
 }
 
-const WAN_HOME = path.join(path.sep, 'opt', 'wan');
+const WAN_HOME = path.resolve(path.sep, 'opt', 'wan');
 const BIG_GPU = { gpus: 1, vramGb: 80 };
 const SMALL_GPU = { gpus: 1, vramGb: 24 };
 
