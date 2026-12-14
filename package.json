@@ -344,6 +344,38 @@
     "markdownlint-cli": "^0.48.0",
     "typescript": "^6.0.3"
   },
+  "overrides": {
+    "@opencode-ai/plugin": {
+      "zod": "^4.6.6"
+    },
+    "@opencode-ai/sdk": {
+      "cross-spawn": "^7.1.2"
+    },
+    "markdownlint-cli": {
+      "js-yaml": "^4.3.3",
+      "markdown-it": "^14.3.3",
+      "minimatch": "^11.0.13",
+      "smol-toml": "^1.9.1"
+    },
+    "micromark-extension-math": {
+      "katex": "^0.19.1"
+    },
+    "test-exclude": {
+      "glob": "^14.0.9",
+      "minimatch": "^11.0.13"
+    }
+  },
+  "resolutions": {
+    "@opencode-ai/plugin/zod": "^4.6.6",
+    "@opencode-ai/sdk/cross-spawn": "^7.1.2",
+    "markdownlint-cli/js-yaml": "^4.3.3",
+    "markdownlint-cli/markdown-it": "^14.3.3",
+    "markdownlint-cli/minimatch": "^11.0.13",
+    "markdownlint-cli/smol-toml": "^1.9.1",
+    "micromark-extension-math/katex": "^0.19.1",
+    "test-exclude/glob": "^14.0.9",
+    "test-exclude/minimatch": "^11.0.13"
+  },
   "engines": {
     "node": ">=18"
   },
