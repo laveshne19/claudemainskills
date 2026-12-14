@@ -78,6 +78,21 @@ the batch is done. For models the catalogue does not host, rent a box and run
 If neither exists, say so plainly and offer the hosted generators the user has
 connected. Do not pretend a render happened.
 
+**No GPU and no budget: a hosted Wan 2.2 Space.** Public Hugging Face Spaces run
+Wan 2.2 image to video on free ZeroGPU hardware. A free account gets a few
+minutes of GPU time a day, enough for three or four 3 second clips at 480 x 832.
+
+```bash
+python3 skills/wan-video/scripts/wan-hosted.py start.png "slow push in, the product keeps its exact shape" clip.mp4 3 4 42
+python3 skills/wan-video/scripts/reel-music.py 15 music.wav   # original backing track, no samples
+```
+
+`wan-hosted.py` uploads the start frame, queues the job and downloads the mp4.
+Set `WAN_SPACE` to use a different Space. Quota cost grows with seconds, steps
+and frame size, so keep clips short; the Space returns the time until the quota
+refills when it runs out. Always look at the frames before using a clip, since
+the model can change the shape of a product.
+
 ### 3. Write the prompt
 
 Read [references/prompting.md](references/prompting.md) before writing one. In
