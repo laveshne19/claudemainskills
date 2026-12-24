@@ -379,10 +379,10 @@ When a user mentions a preset name, load the template and offer customization.
 
 ## How to Use This List
 
-1. **User mentions preset name** → Find matching entry above
-2. **Confirm match** → Ask: "Looks like [Preset Name] for [domain]. Is that right?"
-3. **Offer customization** → "Want to customize tech stack / constraints / tone?"
-4. **Generate** → Create prompt with preset template
-5. **Deliver with token count** → Announce estimated tokens
+1. **User mentions preset name**  Find matching entry above
+2. **Confirm match**  Ask: "Looks like [Preset Name] for [domain]. Is that right?"
+3. **Offer customization**  "Want to customize tech stack / constraints / tone?"
+4. **Generate**  Create prompt with preset template
+5. **Deliver with token count**  Announce estimated tokens
 
 **If no close match:** Use Path 2 (custom prompt) and ask 5-7 questions.

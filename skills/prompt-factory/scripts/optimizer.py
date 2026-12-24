@@ -428,8 +428,8 @@ def create_optimization_report(analysis: Dict[str, Any] = None,
 """
 
         for opp in analysis['opportunities']:
-            priority_emoji = {"high": "🔴", "medium": "🟡", "low": "🟢"}
-            emoji = priority_emoji.get(opp['priority'], "⚪")
+            priority_emoji = {"high": "", "medium": "", "low": ""}
+            emoji = priority_emoji.get(opp['priority'], "")
 
             report += f"\n### {emoji} {opp['description']}\n"
             report += f"- **Type:** {opp['type']}\n"
@@ -460,15 +460,15 @@ def create_optimization_report(analysis: Dict[str, Any] = None,
 ### Savings
 - **Token Reduction:** {optimization_result['token_reduction']} tokens
 - **Reduction:** {optimization_result['reduction_percentage']:.1f}%
-- **Target Achieved:** {"✅ Yes" if optimization_result['achieved_target'] else "❌ No"}
-- **Quality Maintained:** {"✅ Yes" if optimization_result['quality_maintained'] else "⚠️ Review Needed"}
+- **Target Achieved:** {"OK Yes" if optimization_result['achieved_target'] else "NO No"}
+- **Quality Maintained:** {"OK Yes" if optimization_result['quality_maintained'] else "WARNING Review Needed"}
 
 ## Optimizations Applied
 
 """
 
         for opt in optimization_result['optimizations_applied']:
-            report += f"- ✅ {opt}\n"
+            report += f"- OK {opt}\n"
 
     else:
         report = "# Error: No data provided for report generation"
@@ -513,19 +513,19 @@ Examples:
     if not prompt_file.exists():
         parser.error(f"Prompt file not found: {args.prompt}")
 
-    print(f"📝 Loading prompt: {prompt_file.name}")
+    print(f" Loading prompt: {prompt_file.name}")
     prompt_text = prompt_file.read_text()
 
     optimizer = PromptOptimizer(aggressive=args.aggressive)
 
     if args.analyze_only:
         # Analysis mode
-        print(f"🔍 Analyzing prompt...")
+        print(f" Analyzing prompt...")
         analysis = optimizer.analyze(prompt_text)
 
         # Print results
         print(f"\n{'=' * 60}")
-        print(f"📊 Analysis Results")
+        print(f" Analysis Results")
         print(f"{'=' * 60}")
         print(f"Original: ~{analysis['original_stats']['estimated_tokens']} tokens")
         print(f"Potential Savings: ~{analysis['estimated_savings']} tokens")
@@ -537,52 +537,52 @@ Examples:
         if args.report:
             with open(args.report, 'w') as f:
                 json.dump(analysis, f, indent=2)
-            print(f"\n📊 JSON Report: {args.report}")
+            print(f"\n JSON Report: {args.report}")
 
         # Create markdown report
         report_text = create_optimization_report(analysis=analysis, prompt_file=prompt_file)
         report_file = prompt_file.parent / f"{prompt_file.stem}-analysis.md"
         report_file.write_text(report_text)
-        print(f"📋 Analysis Report: {report_file}")
+        print(f" Analysis Report: {report_file}")
 
     else:
         # Optimization mode
         if not args.output:
             parser.error("--output is required when optimizing (not using --analyze-only)")
 
-        print(f"🔧 Optimizing prompt...")
+        print(f" Optimizing prompt...")
         if args.aggressive:
-            print(f"⚠️  Aggressive mode enabled")
+            print(f"WARNING  Aggressive mode enabled")
 
         optimized_prompt, result = optimizer.optimize(prompt_text, args.target_tokens)
 
         # Print results
         print(f"\n{'=' * 60}")
-        print(f"✅ Optimization Complete")
+        print(f"OK Optimization Complete")
         print(f"{'=' * 60}")
         print(f"Original: ~{result['original_stats']['estimated_tokens']} tokens")
         print(f"Optimized: ~{result['optimized_stats']['estimated_tokens']} tokens")
         print(f"Savings: {result['token_reduction']} tokens ({result['reduction_percentage']:.1f}%)")
-        print(f"Quality: {'✅ Maintained' if result['quality_maintained'] else '⚠️  Review needed'}")
+        print(f"Quality: {'OK Maintained' if result['quality_maintained'] else 'WARNING  Review needed'}")
 
         # Save optimized prompt
         output_file = Path(args.output)
         output_file.write_text(optimized_prompt)
-        print(f"\n📁 Optimized prompt: {output_file}")
+        print(f"\n Optimized prompt: {output_file}")
 
         # Save JSON report
         if args.report:
             with open(args.report, 'w') as f:
                 json.dump(result, f, indent=2)
-            print(f"📊 JSON Report: {args.report}")
+            print(f" JSON Report: {args.report}")
 
         # Create markdown report
         report_text = create_optimization_report(optimization_result=result, prompt_file=prompt_file)
         report_file = output_file.parent / f"{output_file.stem}-optimization-report.md"
         report_file.write_text(report_text)
-        print(f"📋 Optimization Report: {report_file}")
+        print(f" Optimization Report: {report_file}")
 
-        print(f"\n✅ Optimization successful!")
+        print(f"\nOK Optimization successful!")
 
 
 if __name__ == "__main__":

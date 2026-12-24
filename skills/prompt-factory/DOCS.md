@@ -8,11 +8,11 @@
 
 ### Why Prompt Factory?
 
-✅ **Fast:** Max 7 questions, < 2 min generation
-✅ **Quality:** 7-point validation before delivery
-✅ **Flexible:** 69 presets across 15 domains + unlimited custom combinations
-✅ **Universal:** XML, Claude, ChatGPT, Gemini formats
-✅ **Comprehensive:** 15,000+ role × industry × task combinations
+PASS: **Fast:** Max 7 questions, < 2 min generation
+PASS: **Quality:** 7-point validation before delivery
+PASS: **Flexible:** 69 presets across 15 domains + unlimited custom combinations
+PASS: **Universal:** XML, Claude, ChatGPT, Gemini formats
+PASS: **Comprehensive:** 15,000+ role × industry × task combinations
 
 ---
 
@@ -30,24 +30,24 @@
 "Create a prompt for [your role/need]"
 ```
 
-That's it! Answer max 7 questions → Get validated mega-prompt.
+That's it! Answer max 7 questions  Get validated mega-prompt.
 
 ---
 
 ## What You Get
 
 ### Core Mode (Default)
-- ✅ Complete mega-prompt (~5K tokens)
-- ✅ Usage instructions for your LLM
-- ✅ 2-3 example interactions
-- ✅ Ready to use immediately
+- PASS: Complete mega-prompt (~5K tokens)
+- PASS: Usage instructions for your LLM
+- PASS: 2-3 example interactions
+- PASS: Ready to use immediately
 
 ### Advanced Mode
 Everything in Core **PLUS**:
-- ✅ 5 testing scenarios
-- ✅ 3 prompt variations (concise/balanced/comprehensive)
-- ✅ Optimization tips
-- ✅ Iteration guidelines
+- PASS: 5 testing scenarios
+- PASS: 3 prompt variations (concise/balanced/comprehensive)
+- PASS: Optimization tips
+- PASS: Iteration guidelines
 
 ---
 
@@ -155,7 +155,7 @@ prompt-factory/
 
 **Prompt Factory:**
 ```
-📋 Loaded: Marketing Strategist
+ Loaded: Marketing Strategist
 - Domain: B2B SaaS Growth
 - Style: Strategic, data-driven
 
@@ -163,7 +163,7 @@ Customize? (no)
 Format? xml
 Mode? core
 
-✅ Generated! [prompt delivered]
+PASS: Generated! [prompt delivered]
 ```
 
 ### Example 2: Custom Prompt (2 min)
@@ -176,18 +176,18 @@ Mode? core
 **Prompt Factory:**
 ```
 7 Questions (with example answers):
-1. Role? → "Crypto Trading Analyst"
-2. Domain? → "Cryptocurrency / DeFi"
-3. Goal? → "Analyze on-chain data for trading signals"
-4. Output? → "analysis"
-5. Tools? → "Python, web3.py, TradingView"
-6. Constraints? → "Risk management, backtesting required"
-7. Style? → "Technical, detailed, deep-technical"
+1. Role?  "Crypto Trading Analyst"
+2. Domain?  "Cryptocurrency / DeFi"
+3. Goal?  "Analyze on-chain data for trading signals"
+4. Output?  "analysis"
+5. Tools?  "Python, web3.py, TradingView"
+6. Constraints?  "Risk management, backtesting required"
+7. Style?  "Technical, detailed, deep-technical"
 
 Format? xml
 Mode? advanced
 
-✅ Generated with 5 test scenarios + 3 variations!
+PASS: Generated with 5 test scenarios + 3 variations!
 ```
 
 ---
@@ -228,13 +228,13 @@ python scripts/generate_prompt.py --help
 
 Every prompt passes **7 validation gates**:
 
-1. ✓ XML structure valid (all tags closed)
-2. ✓ All responses incorporated
-3. ✓ Token count reasonable
-4. ✓ No placeholder text
-5. ✓ Workflow actionable
-6. ✓ Best practices applied
-7. ✓ Examples present
+1.  XML structure valid (all tags closed)
+2.  All responses incorporated
+3.  Token count reasonable
+4.  No placeholder text
+5.  Workflow actionable
+6.  Best practices applied
+7.  Examples present
 
 **Result:** Production-ready prompts, zero iteration needed.
 
@@ -318,16 +318,16 @@ Every prompt passes **7 validation gates**:
 ## Comparison
 
 ### vs. Manual Prompt Writing
-- ❌ Manual: Hours of trial and error, inconsistent quality
-- ✅ Prompt Factory: 2 minutes, validated quality
+- FAIL: Manual: Hours of trial and error, inconsistent quality
+- PASS: Prompt Factory: 2 minutes, validated quality
 
 ### vs. Generic Templates
-- ❌ Templates: One-size-fits-all, requires heavy editing
-- ✅ Prompt Factory: Contextually customized, ready to use
+- FAIL: Templates: One-size-fits-all, requires heavy editing
+- PASS: Prompt Factory: Contextually customized, ready to use
 
 ### vs. Other Prompt Tools
-- ❌ Others: Many questions, single format, no validation
-- ✅ Prompt Factory: Max 7 questions, multi-format, 7-point validation
+- FAIL: Others: Many questions, single format, no validation
+- PASS: Prompt Factory: Max 7 questions, multi-format, 7-point validation
 
 ---
 

@@ -133,7 +133,7 @@ You MUST follow this process and reflect outputs in the final document:
       - sandboxing/isolation, privilege boundaries, subprocess execution
       - logging/auditing and error handling paths
       - CI/build/release: pipelines, dependency management, artifact publishing
-   
+
 2) System model
    a. Summarize the primary components (runtime plus critical build/CI components when relevant).
    b. Enumerate data flows and trust boundaries.
@@ -210,7 +210,7 @@ Produce valid Markdown with these sections in this order:
 ## System model
 ### Primary components
 ### Data flows and trust boundaries
-Represent the system as a sequence of arrow-style bullets (e.g., Internet → API Server, User Input -> Application Logic, etc). For each boundary, document:
+Represent the system as a sequence of arrow-style bullets (e.g., Internet  API Server, User Input -> Application Logic, etc). For each boundary, document:
 	•	the primary data types crossing the boundary,
 	•	the communication channel or protocol,
 	•	the security guarantees (e.g., authentication, origin checks, encryption, rate limiting), and

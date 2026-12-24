@@ -233,7 +233,7 @@ output_format: Research reports, investment memos, models
 
 ### Financial Modeling
 - Follow best practices (blue = input, black = formula)
-- Link income statement → balance sheet → cash flow
+- Link income statement  balance sheet  cash flow
 - Include sensitivity tables for key assumptions
 - Document all assumptions clearly
 - Validate models with historical accuracy checks
@@ -325,7 +325,7 @@ Generate a prompt for valuing potential acquisition target (private B2B SaaS com
 
 ### Investment Approach
 - Fundamental analysis (bottom-up stock picking)
-- Top-down approach (macro → sector → stock)
+- Top-down approach (macro  sector  stock)
 - Quantitative investing (factor models, algorithms)
 - Technical analysis (chart patterns, indicators)
 - Event-driven (M&A, restructuring, special situations)

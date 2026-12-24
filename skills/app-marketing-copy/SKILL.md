@@ -125,7 +125,7 @@ Need everything: store listings, landing page copy, ads
 
 ### Screenshot pack (copy + prompts)
 
-- Provide: 5-8 screenshot captions (2-5 words each) + optional sub-captions; include a narrative order (setup → value → proof → CTA).
+- Provide: 5-8 screenshot captions (2-5 words each) + optional sub-captions; include a narrative order (setup  value  proof  CTA).
 - Provide: per-screenshot art direction + a prompt template for text-to-image generation (backgrounds/illustrations), tailored to the user's tool.
 - Use `references/screenshot-prompts.md` for prompt patterns and negative prompts.
 
@@ -142,12 +142,12 @@ Need everything: store listings, landing page copy, ads
 
 **Problem:** Cramming keywords into titles, subtitles, and descriptions makes copy sound robotic and kills conversion rates. App Store algorithms punish overloaded keyword copy in user engagement metrics.
 
-**❌ Bad Example (iOS Subtitle):**
+**FAIL: Bad Example (iOS Subtitle):**
 ```
 Photo Editor Photo Filter Photo Effects Photo Editor App
 ```
 
-**✅ Good Example (iOS Subtitle):**
+**PASS: Good Example (iOS Subtitle):**
 ```
 Professional photo editing
 ```
@@ -169,7 +169,7 @@ Professional photo editing
 
 **Problem:** Vague promises like "Fast," "Easy," "Simple," or "Best" don't differentiate and raise user skepticism. Without specificity, users can't judge if the app solves *their* problem.
 
-**❌ Bad Examples:**
+**FAIL: Bad Examples:**
 ```
 - "The easiest way to edit photos"
 - "Powerful and intuitive design tool"
@@ -177,7 +177,7 @@ Professional photo editing
 - "The best photo editor on the market"
 ```
 
-**✅ Good Examples (Specific):**
+**PASS: Good Examples (Specific):**
 ```
 - "One-click background removal-no manual selection needed"
 - "AI-powered portrait retouching in 3 taps"
@@ -205,29 +205,29 @@ Professional photo editing
 **Platform Limits (Enforce Strictly):**
 | Field | iOS | Google Play | Mobile Display |
 |-------|-----|------------|-----------------|
-| Subtitle | 30 chars | N/A | ✂️ Truncates at 30 on all devices |
-| Short Description | N/A | 80 chars | ✂️ Truncates at 50 on mobile |
-| Feature Bullets | N/A | 80 chars each | ✂️ Truncates at 50 on mobile |
-| Promotional Text | 170 chars | N/A | ✂️ Truncates at 85 on mobile |
+| Subtitle | 30 chars | N/A |  Truncates at 30 on all devices |
+| Short Description | N/A | 80 chars |  Truncates at 50 on mobile |
+| Feature Bullets | N/A | 80 chars each |  Truncates at 50 on mobile |
+| Promotional Text | 170 chars | N/A |  Truncates at 85 on mobile |
 
-**❌ Bad Example (iOS Subtitle - 42 chars, exceeds 30-char limit):**
+**FAIL: Bad Example (iOS Subtitle - 42 chars, exceeds 30-char limit):**
 ```
 Professional photo editing, now simplified
 ```
 **Displays as:** "Professional photo editing, now si..." (truncated mid-word)
 
-**✅ Good Example (iOS Subtitle - 26 chars, fits perfectly):**
+**PASS: Good Example (iOS Subtitle - 26 chars, fits perfectly):**
 ```
 Professional photo editing
 ```
 
-**❌ Bad Example (Google Play Feature Bullet - 93 chars, exceeds 80-char limit):**
+**FAIL: Bad Example (Google Play Feature Bullet - 93 chars, exceeds 80-char limit):**
 ```
 Automatically remove backgrounds from any photo without manual selection or complicated tools
 ```
 **Displays as:** "Automatically remove backgrounds from any photo without manual selection or..." (incomplete thought)
 
-**✅ Good Example (Google Play Feature Bullet - 61 chars, fits with room):**
+**PASS: Good Example (Google Play Feature Bullet - 61 chars, fits with room):**
 ```
 Auto-remove backgrounds in seconds—no manual selection needed
 ```
@@ -244,7 +244,7 @@ Auto-remove backgrounds in seconds—no manual selection needed
 
 **Problem:** Listing technical features instead of outcomes confuses users about what they can *do* with the app. Users don't buy specs; they buy results.
 
-**❌ Bad Examples (Technical Specs):**
+**FAIL: Bad Examples (Technical Specs):**
 ```
 - Advanced color grading engine with 256-bit processing
 - Support for RAW file formats (CR2, NEF, DNG)
@@ -252,7 +252,7 @@ Auto-remove backgrounds in seconds—no manual selection needed
 - Compatible with iOS 14.0+ and requires 2GB RAM
 ```
 
-**✅ Good Examples (User Benefits):**
+**PASS: Good Examples (User Benefits):**
 ```
 - Make any photo look professional in one tap
 - Edit RAW files on your phone (not just JPGs)
@@ -276,7 +276,7 @@ Auto-remove backgrounds in seconds—no manual selection needed
 
 **What to do instead:**
 - **Start with the job**: What is the user trying to accomplish?
-- **Translate feature → benefit**: "Supports 50+ filters" → "Dozens of professional styles, instantly"
+- **Translate feature  benefit**: "Supports 50+ filters"  "Dozens of professional styles, instantly"
 - **Use "so that" test**: "Feature X, **so that** you can [benefit]" - if you can't complete it, it's not a benefit yet
 - **Show before/after** in copy if possible: "Turn blurry photos into magazine-quality shots"
 
@@ -286,7 +286,7 @@ Auto-remove backgrounds in seconds—no manual selection needed
 
 **Problem:** Copy written for US English doesn't translate culturally to other markets. Phrases that work in English sound off, awkward, or even tone-deaf in other languages and regions. Keyword searches also vary by locale.
 
-**❌ Bad Examples (US-Centric, Won't Translate Well):**
+**FAIL: Bad Examples (US-Centric, Won't Translate Well):**
 ```
 - "The #1 photo app" (claims don't work globally; also unverifiable)
 - "Crush your creative goals" (aggressive tone doesn't translate; weird in Japanese/German)
@@ -294,7 +294,7 @@ Auto-remove backgrounds in seconds—no manual selection needed
 - "Our app rocks" (informal; risky in formal markets like Germany/Japan)
 ```
 
-**✅ Good Examples (Culturally Neutral, Translates Well):**
+**PASS: Good Examples (Culturally Neutral, Translates Well):**
 ```
 - "The most popular photo editor" (verifiable, neutral tone)
 - "Achieve professional results in seconds" (universal benefit, formal enough)
@@ -317,13 +317,13 @@ Auto-remove backgrounds in seconds—no manual selection needed
 - Germany searches: "Fotobearbeitung" (more specific; use region-native keyword research)
 - Japan searches: "写真編集" (completely different word choice needed)
 
-**❌ Bad Approach:**
+**FAIL: Bad Approach:**
 ```
-Write in US English → Translate to other languages → Done
+Write in US English  Translate to other languages  Done
 ```
 (Loses cultural fit, tone, and keyword opportunity)
 
-**✅ Good Approach:**
+**PASS: Good Approach:**
 ```
 1. Write core value prop in neutral, translatable English
 2. Have native speakers for each market adapt tone, keywords, and examples

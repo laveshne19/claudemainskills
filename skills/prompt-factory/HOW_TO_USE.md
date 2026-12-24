@@ -21,24 +21,24 @@
 
 ### Key Features
 
-✅ **Max 7 questions** - Get to results fast with smart questioning
-✅ **69 quick-start presets** - One-click prompts across 15 professional domains
-✅ **Multi-format output** - XML, Claude, ChatGPT, Gemini formats
-✅ **Quality validation** - 7-point validation before delivery
-✅ **Best practices** - Auto-applied from OpenAI, Anthropic, Google
-✅ **15,000+ combinations** - Any role × industry × task
+PASS: **Max 7 questions** - Get to results fast with smart questioning
+PASS: **69 quick-start presets** - One-click prompts across 15 professional domains
+PASS: **Multi-format output** - XML, Claude, ChatGPT, Gemini formats
+PASS: **Quality validation** - 7-point validation before delivery
+PASS: **Best practices** - Auto-applied from OpenAI, Anthropic, Google
+PASS: **15,000+ combinations** - Any role × industry × task
 
 ### Relationship to PROMPTS_FACTORY_PROMPT.md
 
 **Quick Decision Guide:**
 
-- **Need one prompt now?** → Use this skill (**Prompt Factory**)
+- **Need one prompt now?**  Use this skill (**Prompt Factory**)
   - Generates individual mega-prompts for specific roles
-  - Example: "Create a prompt for a Growth Hacker" → One ready-to-use prompt
+  - Example: "Create a prompt for a Growth Hacker"  One ready-to-use prompt
 
-- **Building a prompt system for a new domain?** → Use **PROMPTS_FACTORY_PROMPT.md**
+- **Building a prompt system for a new domain?**  Use **PROMPTS_FACTORY_PROMPT.md**
   - Meta-prompt that generates domain-specific prompt builders
-  - Example: "Generate a FinTech Prompt Builder" → Complete system with 10-20 FinTech role presets
+  - Example: "Generate a FinTech Prompt Builder"  Complete system with 10-20 FinTech role presets
   - Location: `documentation/templates/PROMPTS_FACTORY_PROMPT.md`
 
 ---
@@ -51,13 +51,13 @@
 ```
 "I need a prompt for Senior Full-Stack Engineer"
 ```
-→ Get customizable template immediately
+ Get customizable template immediately
 
 **Want custom?**
 ```
 "Help me create a prompt for [your role/need]"
 ```
-→ Answer max 7 questions → Get validated prompt
+ Answer max 7 questions  Get validated prompt
 
 ---
 
@@ -89,7 +89,7 @@ Use presets when you need a prompt for:
 
 The skill will show you:
 ```
-📋 **[Preset Name] Preset Loaded**
+**[Preset Name] Preset Loaded**
 
 **Default Configuration:**
 - Role: [role name]
@@ -299,7 +299,7 @@ Your answer: Technical tone, detailed style, mixed format, deep-technical depth
 
 ---
 
-✅ All questions answered! Now select output format and mode...
+PASS: All questions answered! Now select output format and mode...
 
 **Select output format:**
 1. xml (default)
@@ -318,11 +318,11 @@ Your choice: 2
 
 ---
 
-🔄 Generating your advanced mega-prompt...
-✓ Template synthesized
-✓ Best practices applied
-✓ Quality validation passed (7/7 gates)
-✓ Generated successfully
+ Generating your advanced mega-prompt...
+ Template synthesized
+ Best practices applied
+ Quality validation passed (7/7 gates)
+ Generated successfully
 
 [PROMPT DELIVERED]
 ```
@@ -373,10 +373,10 @@ The skill intelligently adapts questions based on your answers:
 4. LLM responds according to prompt
 
 **Pros:**
-- ✅ Clear hierarchical structure
-- ✅ Easy to modify specific sections
-- ✅ Works with all LLMs
-- ✅ Optimal for LLM parsing
+- PASS: Clear hierarchical structure
+- PASS: Easy to modify specific sections
+- PASS: Works with all LLMs
+- PASS: Optimal for LLM parsing
 
 ---
 
@@ -409,9 +409,9 @@ Execute your role now.
 4. Optimal for long conversations
 
 **Pros:**
-- ✅ Optimized for Claude's format preferences
-- ✅ Natural language structure
-- ✅ Great for extended conversations
+- PASS: Optimized for Claude's format preferences
+- PASS: Natural language structure
+- PASS: Great for extended conversations
 
 ---
 
@@ -429,15 +429,15 @@ Execute your role now.
 ```
 
 **How to use:**
-1. Go to ChatGPT Settings → Personalization → Custom Instructions
+1. Go to ChatGPT Settings  Personalization  Custom Instructions
 2. Paste first section in "What would you like..." box
 3. Paste second section in "How would you like..." box
 4. Save - applies to all conversations
 
 **Pros:**
-- ✅ Persistent across all chats
-- ✅ No need to re-paste
-- ✅ Fits ChatGPT's UI perfectly
+- PASS: Persistent across all chats
+- PASS: No need to re-paste
+- PASS: Fits ChatGPT's UI perfectly
 
 ---
 
@@ -466,9 +466,9 @@ Apply this to all responses.
 4. Optimized for Gemini's style
 
 **Pros:**
-- ✅ Streamlined for Gemini
-- ✅ Concise format
-- ✅ Quick setup
+- PASS: Streamlined for Gemini
+- PASS: Concise format
+- PASS: Quick setup
 
 ---
 
@@ -491,10 +491,10 @@ Generates all 4 formats in one delivery:
 ### Core Mode (Default)
 
 **What you get:**
-- ✅ Complete mega-prompt (~5K tokens)
-- ✅ Usage instructions for your chosen format
-- ✅ 2-3 example interactions showing expected behavior
-- ✅ Quick customization notes
+- PASS: Complete mega-prompt (~5K tokens)
+- PASS: Usage instructions for your chosen format
+- PASS: 2-3 example interactions showing expected behavior
+- PASS: Quick customization notes
 
 **Best for:**
 - Most use cases
@@ -509,11 +509,11 @@ Generates all 4 formats in one delivery:
 ### Advanced Mode
 
 **What you get (Core PLUS):**
-- ✅ Everything in Core mode
-- ✅ **5 testing scenarios** - Validate prompt behavior
-- ✅ **3 prompt variations** - Concise, Balanced, Comprehensive
-- ✅ **Optimization tips** - Token reduction, clarity improvements
-- ✅ **Iteration guidelines** - How to refine the prompt
+- PASS: Everything in Core mode
+- PASS: **5 testing scenarios** - Validate prompt behavior
+- PASS: **3 prompt variations** - Concise, Balanced, Comprehensive
+- PASS: **Optimization tips** - Token reduction, clarity improvements
+- PASS: **Iteration guidelines** - How to refine the prompt
 
 **Best for:**
 - Critical use cases
@@ -568,7 +568,7 @@ Generates all 4 formats in one delivery:
 - Fast, token-efficient
 - Use when: Token limits tight, simple use cases
 
-**Variation 2: Balanced (~5K tokens)** ← DEFAULT
+**Variation 2: Balanced (~5K tokens)**  DEFAULT
 - Standard version
 - Core guidance included
 - Good balance of detail and efficiency
@@ -595,14 +595,14 @@ Start with Balanced. Switch to Concise if you hit token limits. Use Comprehensiv
 ## Token Optimization
 - Current count: ~5,200 tokens
 - Opportunities:
-  1. Merge similar workflow steps → Save ~200 tokens
-  2. Consolidate examples → Save ~150 tokens
-  3. Simplify constraint descriptions → Save ~100 tokens
+  1. Merge similar workflow steps  Save ~200 tokens
+  2. Consolidate examples  Save ~150 tokens
+  3. Simplify constraint descriptions  Save ~100 tokens
 
 ## Clarity Improvements
 - Potential ambiguities:
-  1. "Handle errors appropriately" → Specify error categories and responses
-  2. "Use best practices" → List specific practices to follow
+  1. "Handle errors appropriately"  Specify error categories and responses
+  2. "Use best practices"  List specific practices to follow
 
 ## Effectiveness Enhancements
 - Consider adding:
@@ -642,7 +642,7 @@ After testing:
 
 **Skill:**
 ```
-📋 **Senior Full-Stack Engineer Preset Loaded**
+**Senior Full-Stack Engineer Preset Loaded**
 
 **Default Configuration:**
 - Role: Senior Full-Stack Engineer
@@ -656,12 +656,12 @@ Would you like to customize? (yes/no): no
 **Select output format:** xml
 **Select mode:** core
 
-🔄 Generating...
-✓ Preset customized
-✓ Best practices applied
-✓ Quality validated (7/7)
+ Generating...
+ Preset customized
+ Best practices applied
+ Quality validated (7/7)
 
-✅ **Your core mega-prompt is ready!**
+PASS: **Your core mega-prompt is ready!**
 
 [Full XML prompt delivered here]
 
@@ -876,11 +876,11 @@ python scripts/optimizer.py \
 ### Getting the Best Results
 
 #### Tip 1: Be Specific in Questionnaire
-**❌ Bad:**
+**FAIL: Bad:**
 - Role: "Developer"
 - Goal: "Write code"
 
-**✅ Good:**
+**PASS: Good:**
 - Role: "Senior Backend Engineer specializing in payment systems"
 - Goal: "Build secure, PCI-compliant REST APIs for payment processing with sub-100ms latency"
 
@@ -889,10 +889,10 @@ python scripts/optimizer.py \
 ---
 
 #### Tip 2: Include Critical Constraints Early
-**❌ Bad:**
+**FAIL: Bad:**
 - Constraints: "Make it good"
 
-**✅ Good:**
+**PASS: Good:**
 - Constraints: "PCI-DSS Level 1 compliance required, 99.99% uptime SLA, <100ms API response time, budget $8K/month AWS"
 
 **Why:** Constraints guide architecture decisions and best practices selection.
@@ -951,8 +951,8 @@ Adjust communication_guidelines to be more concise."
 **Solution:** Concise answers with key points only
 
 **Example:**
-- ❌ "I need the AI to understand that in our company we use React with TypeScript and we have a design system called Acme UI which uses Tailwind and we follow Atomic Design principles and we use Storybook for component documentation and Jest for testing and..."
-- ✅ "React, TypeScript, Tailwind, Design System (Atomic Design)"
+- FAIL: "I need the AI to understand that in our company we use React with TypeScript and we have a design system called Acme UI which uses Tailwind and we follow Atomic Design principles and we use Storybook for component documentation and Jest for testing and..."
+- PASS: "React, TypeScript, Tailwind, Design System (Atomic Design)"
 
 ---
 
@@ -989,8 +989,8 @@ Adjust communication_guidelines to be more concise."
 **Solution:** "Section X needs adjustment: [specific change]"
 
 **Example:**
-- ❌ "Regenerate the entire prompt, it's not working"
-- ✅ "The workflow section needs to emphasize security validation. Add a dedicated security review phase between design and execution."
+- FAIL: "Regenerate the entire prompt, it's not working"
+- PASS: "The workflow section needs to emphasize security validation. Add a dedicated security review phase between design and execution."
 
 ---
 
@@ -1151,8 +1151,8 @@ Please fix and regenerate."
 ### Simple 3-Step Process
 
 **Step 1: Choose Path**
-- **Preset?** → Pick from 15 templates → Customize → Generate
-- **Custom?** → Answer 7 questions → Generate
+- **Preset?**  Pick from 15 templates  Customize  Generate
+- **Custom?**  Answer 7 questions  Generate
 
 **Step 2: Select Options**
 - **Format:** xml / claude / chatgpt / gemini / all

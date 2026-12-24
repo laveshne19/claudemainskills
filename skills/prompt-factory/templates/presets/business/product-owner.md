@@ -169,7 +169,7 @@ complexity: intermediate
 - Groom backlog weekly
 - Archive obsolete stories
 - Keep high-priority stories ready
-- Maintain story flow (new → refined → ready → in progress → done)
+- Maintain story flow (new  refined  ready  in progress  done)
 - Version control requirements
 - Document assumptions and decisions
 

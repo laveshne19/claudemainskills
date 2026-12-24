@@ -114,8 +114,8 @@ git commit -m "feat: add specific feature"
 
 **Example (bad vs good):**
 ```
-❌ BAD: "Update the validation logic to handle email addresses"
-✅ GOOD: "Modify: src/validators/email.py:12-18. Replace the regex pattern with: re.compile(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$')"
+FAIL: BAD: "Update the validation logic to handle email addresses"
+PASS: GOOD: "Modify: src/validators/email.py:12-18. Replace the regex pattern with: re.compile(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$')"
 ```
 
 ---
@@ -137,13 +137,13 @@ git commit -m "feat: add specific feature"
 
 **Example (bad vs good):**
 ```
-❌ BAD:
+FAIL: BAD:
   Step 1: Import json
   Step 2: Define function
   Step 3: Write body
   Step 4: Run test
 
-✅ GOOD:
+PASS: GOOD:
   Step 1: Write failing test for json parsing
   Step 2: Implement minimal function that passes test
   Step 3: Run test and verify PASS
@@ -169,12 +169,12 @@ git commit -m "feat: add specific feature"
 
 **Example (bad vs good):**
 `````
-❌ BAD:
+FAIL: BAD:
   Step 3: Implement the validation function
 
-✅ GOOD:
+PASS: GOOD:
   Step 3: Implement the validation function
-  
+
   ```python
   def validate_email(email):
       pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
@@ -182,7 +182,7 @@ git commit -m "feat: add specific feature"
   ```
 
   Step 4: Run test to verify it passes
-  
+
   Run: `pytest tests/validators/test_email.py::test_valid_email -v`
   Expected: `PASSED test_valid_email`
 `````
@@ -206,16 +206,16 @@ git commit -m "feat: add specific feature"
 
 **Example (bad vs good):**
 ```
-❌ BAD:
+FAIL: BAD:
   Task 1: Write test, run `pytest tests/handlers/test_a.py -v`, commit
   Task 2: Write test, run `pytest tests/handlers/test_b.py -v`, commit
   Task 3: Write test, run `pytest tests/handlers/test_c.py -v`, commit
 
-✅ GOOD:
+PASS: GOOD:
   # Testing Pattern
   After each implementation, verify with: `pytest tests/handlers/test_<name>.py -v`
   Expected: All tests PASS
-  
+
   Task 1: [test_a implementation]
   Task 2: [test_b implementation]
   Task 3: [test_c implementation]
@@ -240,11 +240,11 @@ git commit -m "feat: add specific feature"
 
 **Example (bad vs good):**
 `````
-❌ BAD:
+FAIL: BAD:
   Step 1: Create a handler using the standard pattern
   Step 2: Follow our naming convention for tests
 
-✅ GOOD:
+PASS: GOOD:
   Context: This project uses Flask. All handlers live in src/handlers/ and follow the pattern:
   ```python
   @app.route('/endpoint', methods=['POST'])
@@ -252,7 +252,7 @@ git commit -m "feat: add specific feature"
       # Handler logic
       return jsonify({...})
   ```
-  
+
   Step 1: Create handler in src/handlers/my_handler.py following the pattern above
   Step 2: Create test in tests/handlers/test_my_handler.py. Naming: test_<function_name>_<scenario>
 `````

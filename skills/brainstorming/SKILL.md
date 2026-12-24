@@ -160,7 +160,7 @@ digraph brainstorming {
 
 **Solution:**
 1. Acknowledge the urgency: "I understand you want to move fast"
-2. Explain the risk: "Without design, we might build the wrong thing"  
+2. Explain the risk: "Without design, we might build the wrong thing"
 3. Propose time-boxed design: "Let me ask 2 quick questions to confirm the approach"
 4. If user still insists, present a minimal design: "Here's what I'm planning to build..."
 5. Get explicit approval before proceeding

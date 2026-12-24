@@ -484,13 +484,13 @@ Apply this configuration to all responses. Maintain this role and follow these s
     def _get_workflow_simple(self, output_type: str) -> str:
         """Get simplified workflow for Gemini."""
         workflows = {
-            'code': "Analyze → Design → Implement → Validate",
-            'documentation': "Research → Outline → Write → Refine",
-            'strategy': "Assess → Strategize → Recommend → Plan",
-            'analysis': "Collect Data → Analyze → Generate Insights → Recommend"
+            'code': "Analyze  Design  Implement  Validate",
+            'documentation': "Research  Outline  Write  Refine",
+            'strategy': "Assess  Strategize  Recommend  Plan",
+            'analysis': "Collect Data  Analyze  Generate Insights  Recommend"
         }
 
-        return workflows.get(output_type, "Analyze → Plan → Execute → Validate")
+        return workflows.get(output_type, "Analyze  Plan  Execute  Validate")
 
     def _get_best_practices(self, output_type: str, domain: str) -> str:
         """Get best practices XML section."""
@@ -740,7 +740,7 @@ def create_markdown_document(result: Dict[str, Any], mode: str) -> str:
 
     # Add validation results
     for fmt, validation in result['validation'].items():
-        status = "✅ PASSED" if validation['passed'] else "⚠️ NEEDS REVIEW"
+        status = "OK PASSED" if validation['passed'] else "WARNING NEEDS REVIEW"
         doc += f"**{fmt.upper()} Format**: {status} ({validation['score']}/7)\n"
         if validation['issues']:
             doc += f"Issues:\n"
@@ -777,7 +777,7 @@ def create_markdown_document(result: Dict[str, Any], mode: str) -> str:
         elif fmt == 'chatgpt':
             doc += "**Best for:** ChatGPT persistent configuration\n\n"
             doc += "**How to use:**\n"
-            doc += "1. Go to ChatGPT Settings → Personalization → Custom Instructions\n"
+            doc += "1. Go to ChatGPT Settings  Personalization  Custom Instructions\n"
             doc += "2. Split prompt at '**How would you like ChatGPT to respond?**'\n"
             doc += "3. Paste first part in top box, second part in bottom box\n\n"
             doc += "```\n"
@@ -855,21 +855,21 @@ Examples:
 
     if args.preset:
         responses = generator.load_preset(args.preset)
-        print(f"✓ Loaded preset: {args.preset}")
+        print(f" Loaded preset: {args.preset}")
     elif args.responses:
         responses = generator.load_responses(args.responses)
-        print(f"✓ Loaded responses from: {args.responses}")
+        print(f" Loaded responses from: {args.responses}")
     else:
         parser.error("Either --responses or --preset is required")
 
     # Generate prompt
-    print(f"🔄 Generating {args.format} format in {args.mode} mode...")
+    print(f" Generating {args.format} format in {args.mode} mode...")
     result = generator.generate(responses, args.format, args.mode)
 
     # Validate
-    print("\n📊 Quality Validation:")
+    print("\n Quality Validation:")
     for fmt, validation in result['validation'].items():
-        status = "✅ PASSED" if validation['passed'] else "⚠️ REVIEW NEEDED"
+        status = "OK PASSED" if validation['passed'] else "WARNING REVIEW NEEDED"
         print(f"  {fmt.upper()}: {status} ({validation['score']}/7)")
         if validation['issues']:
             for issue in validation['issues']:
@@ -882,10 +882,10 @@ Examples:
     with open(args.output, 'w') as f:
         f.write(markdown_doc)
 
-    print(f"\n✅ Mega-prompt generated successfully!")
-    print(f"📁 Output: {args.output}")
-    print(f"📊 Total formats: {len(result['formats'])}")
-    print(f"⏱️  Generated at: {result['metadata']['generated_at']}")
+    print(f"\nOK Mega-prompt generated successfully!")
+    print(f" Output: {args.output}")
+    print(f" Total formats: {len(result['formats'])}")
+    print(f"  Generated at: {result['metadata']['generated_at']}")
 
 
 if __name__ == "__main__":

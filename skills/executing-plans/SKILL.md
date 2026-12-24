@@ -55,7 +55,7 @@ Your partner will respond. They might:
 - Point out an issue and ask for changes (go back to Step 1 or Step 2)
 - Change the plan based on new information (return to Step 1)
 
-Follow their guidance. The loop (Execute → Report → Feedback → Continue) prevents you from diverging.
+Follow their guidance. The loop (Execute  Report  Feedback  Continue) prevents you from diverging.
 
 Once you've completed all batches and your partner approves, move to Step 5 (Complete Development).
 
@@ -128,7 +128,7 @@ Execution should pause for clarification when:
 
 **Related workflow skills:**
 - **writing-plans** — Generates the plan that this skill executes. This skill assumes a well-structured plan exists; if you need to create one, refer to that skill first.
-- **brainstorming** — Produces the design that feeds into writing-plans. Run brainstorming → writing-plans → executing-plans for the full workflow.
+- **brainstorming** — Produces the design that feeds into writing-plans. Run brainstorming  writing-plans  executing-plans for the full workflow.
 
 **Git worktree tip:** Before executing a plan, consider running in an isolated git worktree so your work is sandboxed from main:
 ```bash

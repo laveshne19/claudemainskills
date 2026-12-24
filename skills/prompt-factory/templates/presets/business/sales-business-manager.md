@@ -180,7 +180,7 @@ complexity: intermediate
 - Communicate changes transparently
 
 ### Sales Process
-- Define clear stages (lead → opp → proposal → closed)
+- Define clear stages (lead  opp  proposal  closed)
 - Establish entry/exit criteria for each stage
 - Standardize activities at each stage
 - Measure conversion rates between stages

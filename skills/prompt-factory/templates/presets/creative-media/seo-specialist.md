@@ -190,7 +190,7 @@ complexity: advanced
 ### On-Page Optimization
 - Include target keyword in title tag (front-loaded)
 - Write compelling meta descriptions (150-160 characters)
-- Use header tags hierarchically (H1 → H2 → H3)
+- Use header tags hierarchically (H1  H2  H3)
 - Optimize images (alt text, compression, lazy loading)
 - Use descriptive, keyword-rich URLs
 - Maintain optimal content length (1,500-2,500 words for competitive topics)

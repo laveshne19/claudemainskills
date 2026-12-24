@@ -333,16 +333,16 @@ class PromptValidator:
 
         # Overall recommendation
         if results['passed']:
-            recommendations.append("✅ Prompt passes validation - ready for production use")
+            recommendations.append("OK Prompt passes validation - ready for production use")
         else:
-            recommendations.append(f"⚠️ Address {len(results['issues'])} issues before deployment")
+            recommendations.append(f"WARNING Address {len(results['issues'])} issues before deployment")
 
         return recommendations
 
 
 def create_validation_report(result: Dict[str, Any], prompt_file: Path) -> str:
     """Create human-readable validation report."""
-    status = "✅ PASSED" if result['passed'] else "❌ FAILED"
+    status = "OK PASSED" if result['passed'] else "NO FAILED"
 
     report = f"""# Prompt Validation Report
 
@@ -369,7 +369,7 @@ def create_validation_report(result: Dict[str, Any], prompt_file: Path) -> str:
 
     for gate_key, gate_name in gate_names.items():
         gate = result['gates'][gate_key]
-        status_icon = "✅" if gate['passed'] else "❌"
+        status_icon = "OK" if gate['passed'] else "NO"
         report += f"\n### {status_icon} {gate_name}\n\n"
         report += f"{gate['details']}\n"
 
@@ -377,13 +377,13 @@ def create_validation_report(result: Dict[str, Any], prompt_file: Path) -> str:
     if result['issues']:
         report += f"\n## Issues ({len(result['issues'])})\n\n"
         for issue in result['issues']:
-            report += f"- ❌ {issue}\n"
+            report += f"- NO {issue}\n"
 
     # Add warnings
     if result['warnings']:
         report += f"\n## Warnings ({len(result['warnings'])})\n\n"
         for warning in result['warnings']:
-            report += f"- ⚠️ {warning}\n"
+            report += f"- WARNING {warning}\n"
 
     # Add recommendations
     if result['recommendations']:
@@ -446,21 +446,21 @@ Examples:
         if not prompt_file.exists():
             parser.error(f"Prompt file not found: {args.prompt}")
 
-        print(f"📝 Validating: {prompt_file.name}")
+        print(f" Validating: {prompt_file.name}")
         prompt_text = prompt_file.read_text()
         result = validator.validate(prompt_text, args.format)
 
         # Print result
-        status = "✅ PASSED" if result['passed'] else "❌ FAILED"
+        status = "OK PASSED" if result['passed'] else "NO FAILED"
         print(f"\n{status} ({result['score']}/7)")
 
         if result['issues']:
-            print(f"\n❌ Issues:")
+            print(f"\nNO Issues:")
             for issue in result['issues']:
                 print(f"   - {issue}")
 
         if result['warnings']:
-            print(f"\n⚠️  Warnings:")
+            print(f"\nWARNING  Warnings:")
             for warning in result['warnings']:
                 print(f"   - {warning}")
 
@@ -468,7 +468,7 @@ Examples:
         report_text = create_validation_report(result, prompt_file)
         report_file = prompt_file.parent / f"{prompt_file.stem}-validation-report.md"
         report_file.write_text(report_text)
-        print(f"\n📋 Report: {report_file}")
+        print(f"\n Report: {report_file}")
 
         results.append(result)
 
@@ -478,14 +478,14 @@ Examples:
             parser.error(f"Directory not found: {args.dir}")
 
         prompt_files = list(prompt_dir.glob('*.md'))
-        print(f"📁 Validating {len(prompt_files)} prompts in: {prompt_dir}")
+        print(f" Validating {len(prompt_files)} prompts in: {prompt_dir}")
 
         for prompt_file in prompt_files:
-            print(f"\n📝 {prompt_file.name}...")
+            print(f"\n {prompt_file.name}...")
             prompt_text = prompt_file.read_text()
             result = validator.validate(prompt_text, args.format)
 
-            status = "✅" if result['passed'] else "❌"
+            status = "OK" if result['passed'] else "NO"
             print(f"   {status} {result['score']}/7")
 
             results.append({
@@ -506,27 +506,27 @@ Examples:
         with open(args.report, 'w') as f:
             json.dump(report_data, f, indent=2)
 
-        print(f"\n📊 JSON Report: {args.report}")
+        print(f"\n JSON Report: {args.report}")
 
     # Summary
     passed = sum(1 for r in results if r['passed'])
     failed = len(results) - passed
 
     print(f"\n{'=' * 60}")
-    print(f"📊 Validation Summary")
+    print(f" Validation Summary")
     print(f"{'=' * 60}")
     print(f"Total: {len(results)}")
-    print(f"✅ Passed: {passed}")
-    print(f"❌ Failed: {failed}")
+    print(f"OK Passed: {passed}")
+    print(f"NO Failed: {failed}")
     success_rate = (passed / len(results) * 100) if results else 0.0
     print(f"Success Rate: {success_rate:.1f}%")
 
     # Exit with error if requested
     if args.fail_on_error and failed > 0:
-        print(f"\n❌ Validation failed for {failed} prompt(s)")
+        print(f"\nNO Validation failed for {failed} prompt(s)")
         exit(1)
     else:
-        print(f"\n✅ Validation complete!")
+        print(f"\nOK Validation complete!")
         exit(0)
 
 

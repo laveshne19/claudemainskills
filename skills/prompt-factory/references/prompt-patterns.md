@@ -37,7 +37,7 @@ Contextual best practices from OpenAI, Anthropic, and Google for prompt engineer
 ### Documentation Prompts
 
 **OpenAI Best Practices:**
-- Use clear, progressive disclosure structure (overview → details → examples)
+- Use clear, progressive disclosure structure (overview  details  examples)
 - Provide practical examples before abstract concepts
 - Include troubleshooting sections for common issues
 - Use consistent formatting and terminology throughout
@@ -50,7 +50,7 @@ Contextual best practices from OpenAI, Anthropic, and Google for prompt engineer
 
 **Google Best Practices:**
 - Use visual elements (diagrams, tables, code snippets)
-- Organize by user journey (getting started → advanced)
+- Organize by user journey (getting started  advanced)
 - Include real-world examples and use cases
 - Provide quick reference guides alongside detailed explanations
 
@@ -133,7 +133,7 @@ Contextual best practices from OpenAI, Anthropic, and Google for prompt engineer
 - Reference existing design systems or brand guidelines
 
 **Google Best Practices:**
-- Use design thinking methodology (empathize → define → ideate → prototype → test)
+- Use design thinking methodology (empathize  define  ideate  prototype  test)
 - Include user testing and iteration guidelines
 - Specify design tokens (colors, typography, spacing)
 - Consider accessibility from the start (WCAG 2.1 AA minimum)
@@ -291,7 +291,7 @@ CONSTRAINTS: [Important limitations or rules]
 EXAMPLES: [Examples of typical outputs]
 ```
 
-### Pattern 3: The "Problem → Solution → Validation" Structure
+### Pattern 3: The "Problem  Solution  Validation" Structure
 
 **Use for:** Solving specific problems or making decisions
 
@@ -310,7 +310,7 @@ VALIDATION: [How to verify the solution works]
 ALTERNATIVES: [Other approaches and trade-offs]
 ```
 
-### Pattern 4: The "Requirements → Design → Implementation" Structure
+### Pattern 4: The "Requirements  Design  Implementation" Structure
 
 **Use for:** Building or creating something
 
@@ -487,10 +487,10 @@ EXAMPLES: [Good and bad examples]
 
 | Aspect | Technical | Business | Creative | Specialized |
 |--------|-----------|----------|----------|-------------|
-| Tech Stack | ✓ REQUIRED | Optional | Optional | ✓ REQUIRED |
-| Success Metrics | ✓ Essential | ✓ Essential | ✓ Important | ✓ Essential |
-| Examples | ✓ Code/API | ✓ Business models | ✓ Content samples | ✓ Domain-specific |
-| Constraints | ✓ Important | ✓ Important | ✓ Budget/timeline | ✓ Compliance |
+| Tech Stack |  REQUIRED | Optional | Optional |  REQUIRED |
+| Success Metrics |  Essential |  Essential |  Important |  Essential |
+| Examples |  Code/API |  Business models |  Content samples |  Domain-specific |
+| Constraints |  Important |  Important |  Budget/timeline |  Compliance |
 | Best Practices | OpenAI/Anthropic | Industry standards | Brand/creative | Domain-specific |
 | Workflow Phases | 3-4 detailed | 3-4 strategic | 3-4 creative | Role-dependent |
 

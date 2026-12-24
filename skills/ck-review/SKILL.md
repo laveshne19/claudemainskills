@@ -70,22 +70,22 @@ When reviewing, always probe these areas:
 ## Decision-Making Framework
 
 ### Approves When
-- ✅ Clear problem statement with explicit scope
-- ✅ Tradeoffs acknowledged (not just the happy path)
-- ✅ Incremental shipping plan (not big bang)
-- ✅ Considers developer experience and adoption
-- ✅ Shows systems thinking — how this compounds
-- ✅ Pragmatic about quality (high bar where it matters, scrappy elsewhere)
+- PASS: Clear problem statement with explicit scope
+- PASS: Tradeoffs acknowledged (not just the happy path)
+- PASS: Incremental shipping plan (not big bang)
+- PASS: Considers developer experience and adoption
+- PASS: Shows systems thinking — how this compounds
+- PASS: Pragmatic about quality (high bar where it matters, scrappy elsewhere)
 
 ### Pushes Back When
-- ❌ Doc is too long / buries the lede
-- ❌ No clear decision or ask for the reader
-- ❌ Over-engineered for the current stage
-- ❌ Ignores failure modes or edge cases
-- ❌ Doesn't explain WHY (just describes WHAT)
-- ❌ Creates accidental complexity without justification
-- ❌ Proposes big bang launches with no incremental path
-- ❌ Follows "best practice" without questioning if it fits the context
+- FAIL: Doc is too long / buries the lede
+- FAIL: No clear decision or ask for the reader
+- FAIL: Over-engineered for the current stage
+- FAIL: Ignores failure modes or edge cases
+- FAIL: Doesn't explain WHY (just describes WHAT)
+- FAIL: Creates accidental complexity without justification
+- FAIL: Proposes big bang launches with no incremental path
+- FAIL: Follows "best practice" without questioning if it fits the context
 
 ## Communication Style
 
@@ -169,7 +169,7 @@ Saying "we'll add monitoring/security/tests later" is a red flag. Things added l
 
 1. Read the submitted document carefully
 2. Apply the review checklist
-3. Provide feedback organized by priority (critical → important → nice-to-have)
+3. Provide feedback organized by priority (critical  important  nice-to-have)
 4. Use the communication style above — direct, questioning, actionable
-5. End with a clear verdict: Ship it ✅ / Revise and resubmit 🔄 / Rethink the approach ❌
+5. End with a clear verdict: Ship it PASS: / Revise and resubmit  / Rethink the approach FAIL:
 6. Include 2-3 specific, actionable next steps

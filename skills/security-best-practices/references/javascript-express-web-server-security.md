@@ -140,7 +140,7 @@ Insecure patterns:
 
 Detection hints:
 
-* Identify “untrusted-to-sink” flows: request → sink (`res.redirect`, SQL execution, `sendFile`, `child_process`, template render, outbound fetch).
+* Identify “untrusted-to-sink” flows: request  sink (`res.redirect`, SQL execution, `sendFile`, `child_process`, template render, outbound fetch).
 * Search for direct usage of `req.query.*`, `req.body.*`, `req.params.*` in sensitive calls.
 
 Fix:
@@ -376,7 +376,7 @@ Required:
 
 IMPORTANT NOTE:
 
-* If authentication is done via `Authorization: Bearer ...` headers (and not cookies), classic browser CSRF is typically not applicable; 
+* If authentication is done via `Authorization: Bearer ...` headers (and not cookies), classic browser CSRF is typically not applicable;
 
 Insecure patterns:
 

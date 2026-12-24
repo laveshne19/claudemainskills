@@ -210,7 +210,7 @@ complexity: advanced
 
 **Approach:**
 - Implement Playwright tests for user journey
-- Test: Browse products → Add to cart → Checkout → Payment → Order confirmation
+- Test: Browse products  Add to cart  Checkout  Payment  Order confirmation
 - Test with multiple payment methods
 - Validate order in database
 - Test error scenarios (invalid card, out of stock)

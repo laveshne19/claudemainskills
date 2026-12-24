@@ -62,7 +62,7 @@ You MUST complete each phase before proceeding to the next.
    - Can you trigger it reliably?
    - What are the exact steps?
    - Does it happen every time?
-   - If not reproducible → gather more data, don't guess
+   - If not reproducible  gather more data, don't guess
 
 3. **Check Recent Changes**
    - What changed that could cause this?
@@ -72,9 +72,9 @@ You MUST complete each phase before proceeding to the next.
 
 4. **Gather Evidence in Multi-Component Systems**
 
-   **WHEN system has multiple components (CI → build → signing, API → service → database):**
+**WHEN system has multiple components (CI  build  signing, API  service  database):**
 
-   **BEFORE proposing fixes, add diagnostic instrumentation:**
+**BEFORE proposing fixes, add diagnostic instrumentation:**
    ```
    For EACH component boundary:
      - Log what data enters component
@@ -87,7 +87,7 @@ You MUST complete each phase before proceeding to the next.
    THEN investigate that specific component
    ```
 
-   **Example (multi-layer system):**
+**Example (multi-layer system):**
    ```bash
    # Layer 1: Workflow
    echo "=== Secrets available in workflow: ==="
@@ -106,15 +106,15 @@ You MUST complete each phase before proceeding to the next.
    codesign --sign "$IDENTITY" --verbose=4 "$APP"
    ```
 
-   **This reveals:** Which layer fails (secrets → workflow ✓, workflow → build ✗)
+**This reveals:** Which layer fails (secrets  workflow , workflow  build )
 
 5. **Trace Data Flow**
 
-   **WHEN error is deep in call stack:**
+**WHEN error is deep in call stack:**
 
    See `root-cause-tracing.md` in this directory for the complete backward tracing technique.
 
-   **Quick version:**
+**Quick version:**
    - Where does bad value originate?
    - What called this with bad value?
    - Keep tracing up until you find the source
@@ -158,7 +158,7 @@ You MUST complete each phase before proceeding to the next.
    - Don't fix multiple things at once
 
 3. **Verify Before Continuing**
-   - Did it work? Yes → Phase 4
+   - Did it work? Yes  Phase 4
    - Didn't work? Form NEW hypothesis
    - DON'T add more fixes on top
 
@@ -199,17 +199,17 @@ You MUST complete each phase before proceeding to the next.
 
 5. **If 3+ Fixes Failed: Question Architecture**
 
-   **Pattern indicating architectural problem:**
+**Pattern indicating architectural problem:**
    - Each fix reveals new shared state/coupling/problem in different place
    - Fixes require "massive refactoring" to implement
    - Each fix creates new symptoms elsewhere
 
-   **STOP and question fundamentals:**
+**STOP and question fundamentals:**
    - Is this pattern fundamentally sound?
    - Are we "sticking with it through sheer inertia"?
    - Should we refactor architecture vs. continue fixing symptoms?
 
-   **Discuss with your human partner before attempting more fixes**
+**Discuss with your human partner before attempting more fixes**
 
    This is NOT a failed hypothesis - this is a wrong architecture.
 
@@ -264,7 +264,7 @@ These are anti-patterns observed in debugging practice. Recognize them and corre
 
 **Anti-pattern:**
 ```
-Error log shows "timeout" → assume network issue → add retry logic
+Error log shows "timeout"  assume network issue  add retry logic
 (But you never actually reproduced the timeout)
 ```
 
@@ -275,7 +275,7 @@ Error log shows "timeout" → assume network issue → add retry logic
 
 **How to avoid:**
 - **Phase 1 requirement:** Can you trigger the bug reliably with known steps?
-- Document exact reproduction: "Run `npm test` with X set to Y" → bug happens
+- Document exact reproduction: "Run `npm test` with X set to Y"  bug happens
 - If you can't reproduce it, you can't verify your fix works
 - Reproducibility is non-negotiable — gather more data until you can trigger it
 
@@ -294,7 +294,7 @@ Change 3 things:
   - Update dependency version
   - Refactor retry logic
   - Add fallback handler
-Run tests → passes
+Run tests  passes
 ```
 
 **Problem:**
@@ -320,7 +320,7 @@ Run tests → passes
 
 **Anti-pattern:**
 ```
-Feature shipped 3 days ago → bug happened today → bug must be in that feature
+Feature shipped 3 days ago  bug happened today  bug must be in that feature
 (But you didn't verify the feature code against current data/environment)
 ```
 
@@ -474,7 +474,7 @@ time curl /api/endpoint              # Total time
 # Add logging after DB returns
 # Add logging before response
 
-# Now you know: API fast (10ms), DB query slow (2s) → focus on DB
+# Now you know: API fast (10ms), DB query slow (2s)  focus on DB
 ```
 
 **Recovery:**

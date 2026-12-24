@@ -43,15 +43,15 @@ Analyze user's request for trigger keywords and infer context.
 - **Purpose:** Validate assumptions, gather specifics, ensure quality
 
 ### When to Skip a Question
-✅ ONLY if user explicitly provided that exact detail in their request
-- Example: User says "React 18 with TypeScript" → skip tech stack question
+PASS: ONLY if user explicitly provided that exact detail in their request
+- Example: User says "React 18 with TypeScript"  skip tech stack question
 - Still ask for domain, constraints, success criteria (always validate)
 
 ### Questions NEVER to Skip
-- ✅ ALWAYS ask about domain/industry context (gets specifics)
-- ✅ ALWAYS ask about constraints (budget, timeline, team size)
-- ✅ ALWAYS ask about success criteria (measurable outcomes)
-- ✅ Ask for confirmation: "I'm inferring [X], is that correct?"
+- PASS: ALWAYS ask about domain/industry context (gets specifics)
+- PASS: ALWAYS ask about constraints (budget, timeline, team size)
+- PASS: ALWAYS ask about success criteria (measurable outcomes)
+- PASS: Ask for confirmation: "I'm inferring [X], is that correct?"
 
 ### Smart Adaptation by Domain
 
@@ -231,19 +231,19 @@ Ask user to choose format if not obvious from context:
 **High Match (>85%):**
 - Use preset template directly
 - Customize variables from user answers
-- Example: User needs "Product Manager prompt for SaaS" → Use PM preset, customize for specific domain
+- Example: User needs "Product Manager prompt for SaaS"  Use PM preset, customize for specific domain
 
 **Moderate Match (60-85%):**
 - Use preset as base
 - Significant modifications needed
-- Example: User needs "Product Manager for hardware company" → Start with PM preset, add hardware-specific considerations
+- Example: User needs "Product Manager for hardware company"  Start with PM preset, add hardware-specific considerations
 
 **Low Match (<60%):**
 - Synthesize custom template using:
   - `references/prompt-patterns.md` (best practices, patterns)
   - User's specific answers from questions
   - Contextual best practices for role/domain/task
-- Example: User needs unique role not in presets → Build custom from scratch
+- Example: User needs unique role not in presets  Build custom from scratch
 
 ### Synthesis Approach (when low match)
 
@@ -463,8 +463,8 @@ Add after `<examples>` section:
 
 ## Clarity Improvements
 - Potential ambiguities:
-  1. [Ambiguity] → [Clarification suggestion]
-  2. [Ambiguity] → [Clarification suggestion]
+  1. [Ambiguity]  [Clarification suggestion]
+  2. [Ambiguity]  [Clarification suggestion]
 
 ## Effectiveness Enhancements
 - Consider adding:
@@ -490,7 +490,7 @@ Present generated prompt with clear context and usage instructions.
 ### Delivery Template
 
 ```markdown
-✅ **Your [Core/Advanced] mega-prompt is ready!**
+PASS: **Your [Core/Advanced] mega-prompt is ready!**
 
 **Configuration:**
 - **Role:** [Role name]
@@ -500,7 +500,7 @@ Present generated prompt with clear context and usage instructions.
 - **Mode:** [core/advanced]
 - **Template:** [Preset name or "Custom"]
 
-**Quality Validation:** ✓ All 7 gates passed
+**Quality Validation:**  All 7 gates passed
 **Token Count:** ~[X,XXX] tokens ([range])
 
 ---
@@ -528,7 +528,7 @@ Present generated prompt with clear context and usage instructions.
 4. Claude will follow the configured behavior
 
 **For ChatGPT format:**
-1. Go to Settings → Personalization → Custom Instructions
+1. Go to Settings  Personalization  Custom Instructions
 2. Paste into the first box (What would you like...)
 3. Paste into the second box (How would you like...)
 4. Save and start using
@@ -541,13 +541,13 @@ Present generated prompt with clear context and usage instructions.
 
 ---
 
-⚠️ **IMPORTANT - Prompt Generation Complete**
+WARNING: **IMPORTANT - Prompt Generation Complete**
 
 This skill has generated a PROMPT for you to use. It has NOT:
-- ❌ Implemented any code or infrastructure
-- ❌ Created architectural diagrams
-- ❌ Built actual marketing campaigns
-- ❌ Written business documents
+- FAIL: Implemented any code or infrastructure
+- FAIL: Created architectural diagrams
+- FAIL: Built actual marketing campaigns
+- FAIL: Written business documents
 
 **Next Steps:**
 1. Copy the prompt above
@@ -558,15 +558,15 @@ This skill has generated a PROMPT for you to use. It has NOT:
 
 [IF ADVANCED MODE:]
 
-**📊 Testing Scenarios Included:**
+**Testing Scenarios Included:**
 - 5 test cases to validate prompt behavior
 - Use these to ensure prompt works as expected before deployment
 
-**🎛️ Prompt Variations:**
+**Prompt Variations:**
 - Concise (~3K), Balanced (current, ~5K), Comprehensive (~8K)
 - Switch based on token limits or detail needed
 
-**⚡ Optimization Tips:**
+**Optimization Tips:**
 - Token count: ~[X]K tokens
 - [X] optimization opportunities identified
 - Iteration guidelines included above
@@ -585,7 +585,7 @@ This skill has generated a PROMPT for you to use. It has NOT:
 - "Generate [advanced/core] mode version"
 
 **Can't implement the prompt's instructions?**
-→ This skill generates prompts only. To implement the work described in the prompt, paste the generated prompt into a fresh conversation or use a different tool/service.
+ This skill generates prompts only. To implement the work described in the prompt, paste the generated prompt into a fresh conversation or use a different tool/service.
 ```
 
 ---
@@ -597,7 +597,7 @@ This skill has generated a PROMPT for you to use. It has NOT:
 ```
 User request seems clear?
 ├─ YES: "I'll need to ask a few questions to refine this..."
-│       → Ask 5-7 questions anyway (validation is key)
+│        Ask 5-7 questions anyway (validation is key)
 └─ NO: Ask 5-7 questions to gather specifics
 ```
 
@@ -617,7 +617,7 @@ Request mentions specific preset (e.g., "Product Manager")?
 User asks for specific format?
 ├─ YES: Generate only that format
 └─ NO: Ask first: "XML (default) or would you prefer Claude/ChatGPT/Gemini format?"
-       → Generate one format unless user requests "all"
+        Generate one format unless user requests "all"
 ```
 
 ---

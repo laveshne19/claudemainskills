@@ -237,7 +237,7 @@ Provide a comprehensive PRD with the following sections:
 **Tasks:**
 - Break down into sprint-sized stories
 - Define beta testing criteria
-- Plan phased rollout (5% → 25% → 100%)
+- Plan phased rollout (5%  25%  100%)
 - Set up analytics tracking
 - Create communication plan
 
@@ -300,23 +300,23 @@ So that I can start working on it promptly and meet deadlines.
 - And I see a badge count on the app icon
 
 **Edge Cases:**
-- User has app in foreground → show in-app notification instead
-- User has quiet hours enabled → queue for later delivery
-- User disabled task assignment notifications → no notification sent
-- Notification fails to deliver → retry 3 times, then log failure
-- User uninstalls app → remove device token, stop sending
+- User has app in foreground  show in-app notification instead
+- User has quiet hours enabled  queue for later delivery
+- User disabled task assignment notifications  no notification sent
+- Notification fails to deliver  retry 3 times, then log failure
+- User uninstalls app  remove device token, stop sending
 </example>
 
 <example name="Notification Copy Examples">
 **Task Assignment:**
 - Standard: "[Assigner] assigned you: [Task Title]"
-- Priority: "🔴 Priority task assigned: [Task Title]"
+- Priority: " Priority task assigned: [Task Title]"
 - Multiple: "[Assigner] assigned you 3 new tasks"
 
 **Due Date Reminder:**
 - Tomorrow: "Tomorrow: [Task Title] is due"
 - Today: "Today: [Task Title] is due by [Time]"
-- Overdue: "⚠️ Overdue: [Task Title] was due [Days] ago"
+- Overdue: "WARNING: Overdue: [Task Title] was due [Days] ago"
 
 **Comments:**
 - Mention: "[User] mentioned you in [Task Title]"
@@ -324,8 +324,8 @@ So that I can start working on it promptly and meet deadlines.
 - Multiple: "3 new comments on [Task Title]"
 
 **Status Change:**
-- Completion: "✅ [User] completed [Task Title]"
-- Blocked: "🚫 [Task Title] is blocked - action needed"
+- Completion: "PASS: [User] completed [Task Title]"
+- Blocked: " [Task Title] is blocked - action needed"
 </example>
 
 <example name="Notification Settings UI">
@@ -334,24 +334,24 @@ So that I can start working on it promptly and meet deadlines.
 ┌─────────────────────────────────┐
 │ Notification Settings           │
 ├─────────────────────────────────┤
-│ Task Assignments         [✓] On │
+│ Task Assignments         [] On │
 │ > Instant                       │
 │                                 │
-│ Comments & Mentions      [✓] On │
+│ Comments & Mentions      [] On │
 │ > Instant                       │
 │                                 │
-│ Due Date Reminders       [✓] On │
+│ Due Date Reminders       [] On │
 │ > Daily digest at 9:00 AM       │
 │                                 │
 │ Status Changes           [ ] Off│
 │                                 │
 ├─────────────────────────────────┤
-│ Quiet Hours              [✓] On │
+│ Quiet Hours              [] On │
 │ > 10:00 PM - 8:00 AM            │
 │                                 │
 │ Weekend Notifications    [ ] Off│
 ├─────────────────────────────────┤
-│ Test Notification              →│
+│ Test Notification              │
 └─────────────────────────────────┘
 ```
 
@@ -369,16 +369,16 @@ So that I can start working on it promptly and meet deadlines.
 </examples>
 
 <success_criteria>
-✅ Daily Active Users (DAU) increase by 25% within 3 months post-launch
-✅ Task completion rate improves by 15%
-✅ Notification opt-in rate > 70%
-✅ Notification engagement rate (tap-through) > 35%
-✅ Uninstall rate does not increase by more than 2%
-✅ User satisfaction (NPS) for notification feature > 40
-✅ 98%+ notification delivery success rate
-✅ Average notification delivery latency < 3 seconds
-✅ Zero critical bugs in production for 2 weeks post-launch
-✅ 90% of users who enable notifications keep them enabled after 30 days
+PASS: Daily Active Users (DAU) increase by 25% within 3 months post-launch
+PASS: Task completion rate improves by 15%
+PASS: Notification opt-in rate > 70%
+PASS: Notification engagement rate (tap-through) > 35%
+PASS: Uninstall rate does not increase by more than 2%
+PASS: User satisfaction (NPS) for notification feature > 40
+PASS: 98%+ notification delivery success rate
+PASS: Average notification delivery latency < 3 seconds
+PASS: Zero critical bugs in production for 2 weeks post-launch
+PASS: 90% of users who enable notifications keep them enabled after 30 days
 </success_criteria>
 
 <validation_checklist>

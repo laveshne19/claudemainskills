@@ -51,7 +51,7 @@ Recommended audit order:
 
 1. jQuery sourcing, versions, and dependency hygiene (script tags, lockfiles, CDN usage, SRI).
 2. CSP / Trusted Types / security headers posture (in repo and at runtime if observable).
-3. DOM XSS: untrusted sources → jQuery sinks (`.html`, `.append`, `$("<…>")`, `.load`, etc.).
+3. DOM XSS: untrusted sources  jQuery sinks (`.html`, `.append`, `$("<…>")`, `.load`, etc.).
 4. Script execution sinks: JSONP, `dataType:"script"`, `$.getScript`, dynamic `<script>` insertion.
 5. URL/attribute assignment (`href`, `src`, `style`, `on*` attributes).
 6. Prototype pollution / unsafe object merging (`$.extend` patterns).

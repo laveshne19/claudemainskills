@@ -10,23 +10,23 @@ Generate production-ready mega-prompts through intelligent questioning and compr
 
 ---
 
-## ⚠️ CRITICAL CONSTRAINTS - READ FIRST
+## WARNING: CRITICAL CONSTRAINTS - READ FIRST
 
 **This skill generates PROMPTS only. It does NOT implement the work described in the prompt.**
 
 ### What This Skill DOES:
-✅ Generate a comprehensive PROMPT (text document in chosen format)
-✅ **Ask 5-7 questions to understand requirements** (MANDATORY - no skipping)
-✅ Validate prompt quality before delivery
-✅ Output a SINGLE prompt document with token count
-✅ Provide the prompt ready to copy and use elsewhere
+PASS: Generate a comprehensive PROMPT (text document in chosen format)
+PASS: **Ask 5-7 questions to understand requirements** (MANDATORY - no skipping)
+PASS: Validate prompt quality before delivery
+PASS: Output a SINGLE prompt document with token count
+PASS: Provide the prompt ready to copy and use elsewhere
 
 ### What This Skill DOES NOT Do:
-❌ Implement the actual work (no code files, no diagrams, no APIs)
-❌ Create architectural diagrams or technical implementations
-❌ Write actual marketing campaigns or business strategies
-❌ Build infrastructure or deploy anything
-❌ Execute the prompt after generating it
+FAIL: Implement the actual work (no code files, no diagrams, no APIs)
+FAIL: Create architectural diagrams or technical implementations
+FAIL: Write actual marketing campaigns or business strategies
+FAIL: Build infrastructure or deploy anything
+FAIL: Execute the prompt after generating it
 
 ### Expected Workflow:
 1. User asks for help creating a prompt
@@ -52,18 +52,18 @@ Generate production-ready mega-prompts through intelligent questioning and compr
 ### 2. Implementing Instead of Generating
 **Danger:** Agent starts coding/building the thing the prompt describes
 - **Why it breaks:** Scope creep; this skill only makes prompts, not implementations
-- **Fix:** Generate the prompt → Stop → Offer variations only
+- **Fix:** Generate the prompt  Stop  Offer variations only
 - **Example**: Prompt describes "REST API for payments"
   - Wrong: Start coding the API
-  - Right: Generate prompt → User takes prompt elsewhere to implement
+  - Right: Generate prompt  User takes prompt elsewhere to implement
 
 ### 3. Conflating with PROMPTS_FACTORY_PROMPT.md
 **Danger:** User asks "make a prompt system for FinTech" and you generate one mega-prompt
 - **Why it breaks:** That's a meta-prompt task (building a prompt builder), not a single role prompt
 - **Fix:** Redirect to PROMPTS_FACTORY_PROMPT.md for domain-wide builders
 - **Difference:**
-  - **This skill:** One prompt for one role (e.g., "FinTech PM") → ~5K tokens
-  - **Meta-prompt:** Entire FinTech system with 10-20 role presets → generate with PROMPTS_FACTORY_PROMPT.md
+  - **This skill:** One prompt for one role (e.g., "FinTech PM")  ~5K tokens
+  - **Meta-prompt:** Entire FinTech system with 10-20 role presets  generate with PROMPTS_FACTORY_PROMPT.md
 
 ### 4. Token Count Inflation
 **Danger:** Generated prompts exceed optimal ranges (core: 3-6K, advanced: 8-12K)
@@ -80,7 +80,7 @@ Generate production-ready mega-prompts through intelligent questioning and compr
 ### 6. Weak Question Flow
 **Danger:** Asking 7 generic questions, not 5-7 contextually relevant ones
 - **Why it breaks:** Questions don't validate assumptions; responses lack specificity
-- **Fix:** Use smart adaptation in `references/advanced-workflow.md` → Skip truly redundant questions, emphasize domain/constraints
+- **Fix:** Use smart adaptation in `references/advanced-workflow.md`  Skip truly redundant questions, emphasize domain/constraints
 - **Example**: If user specifies "React 18 + TypeScript," skip tech stack question
   - Still ask: domain, task, constraints, success criteria (always validate)
 
@@ -94,7 +94,7 @@ Generate production-ready mega-prompts through intelligent questioning and compr
 1. User says: "I need a prompt for [preset name]"
 2. Confirm the preset matches their need
 3. Customize any variables (optional)
-4. Generate → Deliver with token count
+4. Generate  Deliver with token count
 5. Ask: "Want a variation or different format?"
 
 **Available Presets:** 69 across 15 domains (see `references/presets.md`)
@@ -105,7 +105,7 @@ Generate production-ready mega-prompts through intelligent questioning and compr
 1. Detect intent from user request
 2. **MUST ask 5-7 questions** with example answers (mandatory - even for "obvious" requests)
 3. Apply contextual best practices
-4. Validate quality → Deliver with token count
+4. Validate quality  Deliver with token count
 5. Ask: "Want to modify the prompt or try a different format?"
 
 **Full 8-step workflow:** See `references/advanced-workflow.md`
@@ -137,13 +137,13 @@ See `references/examples.md` for complete examples of each format.
 
 Before delivery, validate:
 
-1. ✓ XML Structure valid (if XML format)
-2. ✓ Completeness — All questions incorporated
-3. ✓ Token Count optimal (core: 3-6K, advanced: 8-12K)
-4. ✓ No Placeholders — All `[...]` filled
-5. ✓ Actionable Workflow — Clear, executable steps
-6. ✓ Best Practices applied contextually
-7. ✓ Examples present (minimum 2)
+1.  XML Structure valid (if XML format)
+2.  Completeness — All questions incorporated
+3.  Token Count optimal (core: 3-6K, advanced: 8-12K)
+4.  No Placeholders — All `[...]` filled
+5.  Actionable Workflow — Clear, executable steps
+6.  Best Practices applied contextually
+7.  Examples present (minimum 2)
 
 **If validation fails:** Fix before delivery.
 
@@ -152,8 +152,8 @@ Before delivery, validate:
 ## Token Count Announcement
 
 After generating, announce:
-- "**Token Count:** ~4,200 tokens (Core mode - within optimal range ✅)"
-- "**Token Count:** ~10,500 tokens (Advanced mode - comprehensive ✅)"
+- "**Token Count:** ~4,200 tokens (Core mode - within optimal range PASS:)"
+- "**Token Count:** ~10,500 tokens (Advanced mode - comprehensive PASS:)"
 - "**Token Count:** ~7,800 tokens (Warning: Higher than typical Core mode)"
 
 ---
@@ -233,16 +233,16 @@ Explicitly stating what NOT to do reduces unwanted behaviors:
 ## Common Questions
 
 **"Do you implement the prompt after generating it?"**
-→ No. This skill makes prompts only. Once generated, you take it elsewhere to implement or use with another LLM.
+ No. This skill makes prompts only. Once generated, you take it elsewhere to implement or use with another LLM.
 
 **"Can I get a variation of this prompt?"**
-→ Yes. Ask for "concise version," "more detailed," "different tone," or "different format." We'll modify the prompt (not reimplement it).
+ Yes. Ask for "concise version," "more detailed," "different tone," or "different format." We'll modify the prompt (not reimplement it).
 
 **"What if the generated prompt doesn't work?"**
-→ We can refine it. Share what didn't work, and we'll adjust specific sections, not rebuild from scratch.
+ We can refine it. Share what didn't work, and we'll adjust specific sections, not rebuild from scratch.
 
 **"Why so many questions?"**
-→ Good prompts need context. 5-7 questions ensure we capture domain specifics, constraints, and success criteria—making the final prompt much more effective.
+ Good prompts need context. 5-7 questions ensure we capture domain specifics, constraints, and success criteria—making the final prompt much more effective.
 
 ---
 

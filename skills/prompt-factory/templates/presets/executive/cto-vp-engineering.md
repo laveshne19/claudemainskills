@@ -289,7 +289,7 @@ Generate a prompt for planning monolith-to-microservices migration strategy. Inc
 
 **Prompt Generation**:
 ```
-Generate a prompt for creating technical debt reduction program. Include debt inventory and prioritization, impact on velocity analysis, paydown strategy (dedicated time vs continuous), measurement framework, team allocation (70% features, 30% debt), timeline, and success metrics. Focus areas: test coverage (50% → 80%), legacy API deprecation, infrastructure modernization.
+Generate a prompt for creating technical debt reduction program. Include debt inventory and prioritization, impact on velocity analysis, paydown strategy (dedicated time vs continuous), measurement framework, team allocation (70% features, 30% debt), timeline, and success metrics. Focus areas: test coverage (50%  80%), legacy API deprecation, infrastructure modernization.
 ```
 
 **Expected Output**: Technical debt inventory, paydown roadmap, metrics dashboard

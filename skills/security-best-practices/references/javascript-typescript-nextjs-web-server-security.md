@@ -242,7 +242,7 @@ Fix:
 
 ---
 
-### NEXT-SECRETS-002: Avoid server-only → client bundling mistakes (server/client boundary is a security boundary)
+### NEXT-SECRETS-002: Avoid server-only  client bundling mistakes (server/client boundary is a security boundary)
 
 Severity: High
 

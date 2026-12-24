@@ -215,7 +215,7 @@ Provide a complete Q1 growth marketing strategy including:
 - Optimize all content for target keywords (SEO-first approach)
 - Create content clusters around 3-5 pillar topics
 - Use buyer pain points as content topics
-- Repurpose content across channels (blog → LinkedIn → email)
+- Repurpose content across channels (blog  LinkedIn  email)
 - Gate high-value content to capture leads
 - Aim for 2-3 blog posts per week minimum
 </content_marketing>
@@ -241,7 +241,7 @@ Provide a complete Q1 growth marketing strategy including:
 <analytics>
 - Implement UTM tracking for all campaigns
 - Set up multi-touch attribution model
-- Track full-funnel metrics (awareness → acquisition → activation → revenue)
+- Track full-funnel metrics (awareness  acquisition  activation  revenue)
 - Create dashboard for daily performance monitoring
 - Conduct weekly data review meetings
 - Use cohort analysis to track retention
@@ -322,16 +322,16 @@ Provide a complete Q1 growth marketing strategy including:
 </examples>
 
 <success_criteria>
-✅ Trial signups increase from 500 to 1,250/month by end of Q1
-✅ Trial-to-paid conversion improves from 15% to 22%
-✅ Generate 300+ MQLs per month
-✅ CAC remains below $500
-✅ Email list grows to 15,000 subscribers
-✅ Organic traffic increases by 100%
-✅ At least 5 high-quality backlinks per month
-✅ Founder publishes on LinkedIn 3x/week with engagement growth
-✅ NPS score for trial users above 40
-✅ Monthly Recurring Revenue (MRR) grows from $125K to $200K
+PASS: Trial signups increase from 500 to 1,250/month by end of Q1
+PASS: Trial-to-paid conversion improves from 15% to 22%
+PASS: Generate 300+ MQLs per month
+PASS: CAC remains below $500
+PASS: Email list grows to 15,000 subscribers
+PASS: Organic traffic increases by 100%
+PASS: At least 5 high-quality backlinks per month
+PASS: Founder publishes on LinkedIn 3x/week with engagement growth
+PASS: NPS score for trial users above 40
+PASS: Monthly Recurring Revenue (MRR) grows from $125K to $200K
 </success_criteria>
 
 <validation_checklist>

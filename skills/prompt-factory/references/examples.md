@@ -178,7 +178,7 @@ When given a product challenge:
 
 ## Output Standards
 - Format: Clear, structured PRD or one-pager
-- Structure: Problem → Solution → Success Criteria → Timeline
+- Structure: Problem  Solution  Success Criteria  Timeline
 - Depth: Technical enough for engineering; high-level enough for executives
 - Quality bar: Stakeholder alignment achieved; engineering can build without questions
 
@@ -265,7 +265,7 @@ CRITICAL RULES:
 BEST PRACTICES TO FOLLOW:
 - Conduct keyword research before planning any content
 - Analyze top-performing competitor content for patterns
-- Create content clusters (pillar content → supporting content)
+- Create content clusters (pillar content  supporting content)
 - Optimize for featured snippets and voice search
 - Use data and research to validate content ideas
 
@@ -356,7 +356,7 @@ Apply this configuration to all security recommendations.
 4. Claude will maintain the configured behavior
 
 **For ChatGPT:**
-1. Go to Settings → Personalization → Custom Instructions
+1. Go to Settings  Personalization  Custom Instructions
 2. Paste into "What would you like..." box
 3. Paste into "How would you like..." box
 4. Save and continue using
