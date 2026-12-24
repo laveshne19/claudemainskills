@@ -386,8 +386,8 @@ For author pages or about pages.
 
 ### 3. Validate Your Markup
 Use these tools to test:
-- Google's Rich Results Test: https://search.google.com/test/rich-results
-- Schema.org Validator: https://validator.schema.org/
+- Google's Rich Results Test: <https://search.google.com/test/rich-results>
+- Schema.org Validator: <https://validator.schema.org/>
 - Google Search Console
 
 ### 4. Multiple Schemas on One Page
@@ -461,7 +461,7 @@ Different schema types require different properties. Here are the most common:
 
 ## Resources
 
-- Schema.org Documentation: https://schema.org/
-- Google Search Central: https://developers.google.com/search/docs/appearance/structured-data
-- Rich Results Test: https://search.google.com/test/rich-results
+- Schema.org Documentation: <https://schema.org/>
+- Google Search Central: <https://developers.google.com/search/docs/appearance/structured-data>
+- Rich Results Test: <https://search.google.com/test/rich-results>
 - Schema Markup Generator Tools: Various online tools available

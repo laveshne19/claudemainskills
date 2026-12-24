@@ -56,4 +56,3 @@ Tip: Use `scripts/check_app_store_limits.py` to sanity-check counts for a draft.
 - Mix: broad terms + long-tail specifics.
 - Avoid: competitor trademarks/brand names, unsupported superlatives, spammy repetition.
 - Prefer: words users actually search (plain language over internal jargon).
-

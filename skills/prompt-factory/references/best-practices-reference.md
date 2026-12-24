@@ -283,7 +283,7 @@ Use tools if needed:
 **4. Placeholder Detection**
 - No [PLACEHOLDER] or [TODO] markers
 - No "insert X here" instructions
-- No generic "example.com" or "user@example.com"
+- No generic "example.com" or "<user@example.com>"
 - All examples use realistic data
 
 **5. Actionable Workflow**

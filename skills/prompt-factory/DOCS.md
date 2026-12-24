@@ -228,13 +228,13 @@ python scripts/generate_prompt.py --help
 
 Every prompt passes **7 validation gates**:
 
-1.  XML structure valid (all tags closed)
-2.  All responses incorporated
-3.  Token count reasonable
-4.  No placeholder text
-5.  Workflow actionable
-6.  Best practices applied
-7.  Examples present
+1. XML structure valid (all tags closed)
+2. All responses incorporated
+3. Token count reasonable
+4. No placeholder text
+5. Workflow actionable
+6. Best practices applied
+7. Examples present
 
 **Result:** Production-ready prompts, zero iteration needed.
 

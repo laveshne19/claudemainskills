@@ -115,10 +115,10 @@ You MUST complete each phase before proceeding to the next.
    See `root-cause-tracing.md` in this directory for the complete backward tracing technique.
 
 **Quick version:**
-   - Where does bad value originate?
-   - What called this with bad value?
-   - Keep tracing up until you find the source
-   - Fix at source, not at symptom
+- Where does bad value originate?
+- What called this with bad value?
+- Keep tracing up until you find the source
+- Fix at source, not at symptom
 
 ### Phase 2: Pattern Analysis
 
@@ -200,14 +200,14 @@ You MUST complete each phase before proceeding to the next.
 5. **If 3+ Fixes Failed: Question Architecture**
 
 **Pattern indicating architectural problem:**
-   - Each fix reveals new shared state/coupling/problem in different place
-   - Fixes require "massive refactoring" to implement
-   - Each fix creates new symptoms elsewhere
+- Each fix reveals new shared state/coupling/problem in different place
+- Fixes require "massive refactoring" to implement
+- Each fix creates new symptoms elsewhere
 
 **STOP and question fundamentals:**
-   - Is this pattern fundamentally sound?
-   - Are we "sticking with it through sheer inertia"?
-   - Should we refactor architecture vs. continue fixing symptoms?
+- Is this pattern fundamentally sound?
+- Are we "sticking with it through sheer inertia"?
+- Should we refactor architecture vs. continue fixing symptoms?
 
 **Discuss with your human partner before attempting more fixes**
 

@@ -541,7 +541,7 @@ Fix:
 Notes:
 
 * OWASP HTML5 guidance recommends avoiding sensitive info and session identifiers in local storage and warns that a single XSS can steal all data in Web Storage. ([OWASP Cheat Sheet Series][4])
-* OAuth browser-based apps guidance discusses that tokens stored in persistent browser storage like localStorage can be accessible to malicious JS (e.g., via XSS). ([IETF Datatracker][16])
+* OAuth browser-based apps guidance discusses that tokens stored in persistent browser storage like localStorage can be accessible to malicious JS (e.g., via XSS). (IETF Datatracker)
 
 ---
 
@@ -950,7 +950,7 @@ Build tooling / env exposure references:
 
 Auth/token storage guidance:
 
-* OAuth 2.0 for Browser-Based Apps (token storage discussion) — `https://datatracker.ietf.org/doc/html/draft-ietf-oauth-browser-based-apps` ([IETF Datatracker][16])
+* OAuth 2.0 for Browser-Based Apps (token storage discussion) — `https://datatracker.ietf.org/doc/html/draft-ietf-oauth-browser-based-apps` (IETF Datatracker)
 
 Dependency tooling references:
 
@@ -976,7 +976,7 @@ Sanitizer reference:
 [13]: https://github.com/cure53/DOMPurify "GitHub - cure53/DOMPurify: DOMPurify - a DOM-only, super-fast, uber-tolerant XSS sanitizer for HTML, MathML and SVG. DOMPurify works with a secure default, but offers a lot of configurability and hooks. Demo:"
 [14]: https://legacy.reactjs.org/docs/introducing-jsx.html "Introducing JSX – React"
 [15]: https://www.w3.org/TR/trusted-types/ "Trusted Types"
-[16]: https://datatracker.ietf.org/doc/html/draft-ietf-oauth-browser-based-apps "
+[16]: <https://datatracker.ietf.org/doc/html/draft-ietf-oauth-browser-based-apps> "
 
                 draft-ietf-oauth-browser-based-apps-26
 

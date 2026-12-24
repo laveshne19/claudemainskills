@@ -138,7 +138,7 @@ Fix:
 Notes:
 - Go publishes regular minor releases that frequently include security fixes across standard library packages.
 
----
+--------------------------------------------------------------------
 
 ### GO-SUPPLY-001: Go module authenticity MUST NOT be disabled for public dependencies
 Severity: High
@@ -168,7 +168,7 @@ Fix:
 Notes:
 - Disabling checksum verification removes an important integrity layer against targeted or compromised upstream delivery.
 
----
+--------------------------------------------------------------------
 
 ### GO-CONFIG-001: Secrets must be externalized and never logged or committed
 Severity: High (Critical if credentials are committed)
@@ -194,7 +194,7 @@ Fix:
 - Redact sensitive fields in logs.
 - Add secret scanning to CI and pre-commit.
 
----
+--------------------------------------------------------------------
 
 ### GO-HTTP-001: HTTP servers MUST set timeouts and MaxHeaderBytes
 Severity: High (DoS risk)
@@ -220,7 +220,7 @@ Fix:
 Notes:
 - Net/http documents that these timeouts exist and that zero/negative values mean “no timeout”; production services should choose explicit values.
 
----
+--------------------------------------------------------------------
 
 ### GO-HTTP-002: Request body and multipart parsing MUST be size-bounded
 Severity: Medium (DoS risk; can be High for upload-heavy apps)
@@ -249,7 +249,7 @@ Fix:
 Notes:
 - There are known vulnerability classes and advisories related to excessive resource consumption in multipart/form parsing; treat unbounded parsing as a security issue.
 
----
+--------------------------------------------------------------------
 
 ### GO-DEPLOY-002: Diagnostic endpoints (pprof/expvar/metrics) MUST NOT be publicly exposed
 Severity: High
@@ -278,7 +278,7 @@ Fix:
 Notes:
 - pprof is typically imported for its side effect of registering HTTP handlers under `/debug/pprof/`.
 
----
+--------------------------------------------------------------------
 
 ### GO-HTTP-003: Reverse proxy and forwarded header trust MUST be explicit
 Severity: High (auth, URL generation, logging/auditing correctness)
@@ -303,7 +303,7 @@ Fix:
   - Prefer platform-provided mechanisms where available.
 - If generating external links, use a configured allowlisted canonical origin (not the request’s Host header).
 
----
+--------------------------------------------------------------------
 
 ### GO-HTTP-004: Security headers SHOULD be set (in app or at the edge)
 Severity: Medium
@@ -331,7 +331,7 @@ Fix:
 - Add centralized header middleware in Go, or configure at the edge.
 - Keep CSP realistic; avoid `unsafe-inline` where possible.
 
----
+--------------------------------------------------------------------
 
 ### GO-HTTP-005: Cookies MUST use secure attributes in production
 Severity: Medium
@@ -357,7 +357,7 @@ Fix:
 Notes:
 - SameSite is defense-in-depth and does not replace CSRF protections for cookie-auth apps.
 
----
+--------------------------------------------------------------------
 
 ### GO-HTTP-006: Cookie-authenticated state-changing endpoints MUST be CSRF-protected
 Severity: High
@@ -369,8 +369,7 @@ Required:
 - SHOULD use a well-tested CSRF library/middleware rather than rolling your own.
 - MAY use additional defenses (Origin/Referer checks, Fetch Metadata, SameSite cookies), but tokens remain the primary defense for cookie-authenticated apps.
 If tokens are impractical, or for small applications:
-* MUST at a minimum require a custom header to be set and set the session cookie SESSION_COOKIE_SAMESITE=lax, as this is the strongest method besides requiring a form token, and may be much easier to implement.
-
+- MUST at a minimum require a custom header to be set and set the session cookie SESSION_COOKIE_SAMESITE=lax, as this is the strongest method besides requiring a form token, and may be much easier to implement.
 
 Insecure patterns:
 - Cookie-authenticated JSON endpoints that mutate state with no CSRF checks.
@@ -384,7 +383,7 @@ Fix:
 - Add CSRF middleware and ensure it covers all state-changing routes.
 - If the service is an API intended for non-browser clients, avoid cookie auth; use Authorization headers.
 
----
+--------------------------------------------------------------------
 
 ### GO-HTTP-007: CORS must be explicit and least-privilege
 Severity: Medium (High if misconfigured with credentials)
@@ -408,7 +407,7 @@ Fix:
 - Implement strict origin allowlists and minimal methods/headers.
 - Ensure cookie-auth endpoints are not exposed cross-origin unless required.
 
----
+--------------------------------------------------------------------
 
 ### GO-XSS-001: Use html/template and avoid bypassing auto-escaping with untrusted data
 Severity: High
@@ -432,7 +431,7 @@ Fix:
 - Use `html/template` and pass untrusted data as data, not markup.
 - If you must allow limited HTML, use a vetted HTML sanitizer and still be careful with attributes/URLs.
 
----
+--------------------------------------------------------------------
 
 ### GO-SSTI-001: Never parse/execute templates from untrusted input (SSTI)
 Severity: Critical
@@ -455,7 +454,7 @@ Fix:
 - Replace with safe substitution mechanisms (no code execution).
 - If templates must be user-controlled, isolate and sandbox aggressively.
 
----
+--------------------------------------------------------------------
 
 ### GO-PATH-001: Prevent path traversal and unsafe file serving
 Severity: High
@@ -480,7 +479,7 @@ Fix:
 - Enforce base directory containment after cleaning and joining.
 - Serve active formats as downloads (`Content-Disposition: attachment`) unless explicitly intended.
 
----
+--------------------------------------------------------------------
 
 ### GO-UPLOAD-001: File uploads must be validated, stored safely, and served safely
 Severity: High
@@ -505,7 +504,7 @@ Fix:
 - Implement allowlist validation + safe storage + safe serving.
 - Add scanning/quarantine workflows where applicable.
 
----
+--------------------------------------------------------------------
 
 ### GO-INJECT-001: Prevent SQL injection (parameterized queries / ORM)
 Severity: High
@@ -526,7 +525,7 @@ Fix:
 - Replace with placeholders (`?`, `$1`, etc.) and pass parameters separately.
 - Validate and type-check IDs before use.
 
----
+--------------------------------------------------------------------
 
 ### GO-INJECT-002: Prevent OS command injection; avoid shelling out with untrusted input
 Severity: Critical to High (depends on exposure)
@@ -556,7 +555,7 @@ Fix:
 Notes:
 - The Go `os/exec` package intentionally does invoke a shell; introducing `sh -c` reintroduces shell injection hazards.
 
----
+--------------------------------------------------------------------
 
 ### GO-SSRF-001: Prevent SSRF in outbound HTTP requests
 Severity: Medium (High in cloud/LAN environments)
@@ -583,7 +582,7 @@ Fix:
 - Resolve DNS and enforce IP-range restrictions (with care for DNS rebinding).
 - Set timeouts, disable redirects unless needed, and cap response sizes.
 
----
+--------------------------------------------------------------------
 
 ### GO-HTTPCLIENT-001: Outbound HTTP clients MUST set timeouts and close bodies
 Severity: High (DoS and resource exhaustion)
@@ -611,7 +610,7 @@ Fix:
 Notes:
 - The net/http package exposes `DefaultClient` as a zero-valued `http.Client`, which can easily lead to “no timeout” behavior unless configured.
 
----
+--------------------------------------------------------------------
 
 ### GO-REDIRECT-001: Prevent open redirects
 Severity: Medium (can be High with auth flows)
@@ -631,7 +630,7 @@ Fix:
 - Allowlist internal paths or known domains.
 - Reject absolute URLs unless explicitly needed and allowlisted.
 
----
+--------------------------------------------------------------------
 
 ### GO-CRYPTO-001: Cryptographic randomness MUST come from crypto/rand
 Severity: High (Critical if used for auth/session tokens or keys)
@@ -658,7 +657,7 @@ Fix:
 Notes:
 - The crypto/rand package provides secure randomness APIs and token generation helpers.
 
----
+--------------------------------------------------------------------
 
 ### GO-AUTH-001: Password storage MUST use adaptive hashing (bcrypt/argon2id) and safe comparisons
 Severity: High
@@ -686,7 +685,7 @@ Fix:
 Notes:
 - Go provides bcrypt in `golang.org/x/crypto/bcrypt`, and constant-time comparisons in `crypto/subtle`.
 
----
+--------------------------------------------------------------------
 
 ### GO-CONC-001: Data races and concurrency hazards MUST be treated as security-relevant
 Severity: Medium to High (depends on what races affect)
@@ -713,7 +712,7 @@ Fix:
 Notes:
 - The Go race detector only finds races that occur in executed code paths; improve test coverage and run realistic workloads with `-race` where feasible.
 
----
+--------------------------------------------------------------------
 
 ### GO-UNSAFE-001: Use of unsafe/cgo MUST be minimized and audited like memory-unsafe code
 Severity: High (Critical in high-risk code paths)
@@ -800,27 +799,27 @@ Always try to confirm:
 ## 6) Sources (accessed 2026-01-28)
 
 Primary Go documentation:
-- Go Security Policy — https://go.dev/doc/security/policy
-- Go Release History (security fixes in patch releases) — https://go.dev/doc/devel/release
-- Go 1.25 Release Notes — https://go.dev/doc/go1.25
-- net/http (server timeouts, MaxHeaderBytes, DefaultClient) — https://pkg.go.dev/net/http
-- html/template (auto-escaping and trusted-template assumptions) — https://pkg.go.dev/html/template
-- crypto/tls (MinVersion defaults, InsecureSkipVerify warnings) — https://pkg.go.dev/crypto/tls
-- crypto/rand (secure randomness, token helpers) — https://pkg.go.dev/crypto/rand
-- crypto/subtle (constant-time comparisons) — https://pkg.go.dev/crypto/subtle
-- os/exec (no shell by default; command execution guidance) — https://pkg.go.dev/os/exec
-- unsafe (bypasses type safety) — https://go.dev/src/unsafe/unsafe.go
-- net/http/pprof (debug endpoints) — https://pkg.go.dev/net/http/pprof
-- cmd/go (module authentication via go.sum/checksum DB; env vars like GOINSECURE) — https://pkg.go.dev/cmd/go
-- Module Mirror and Checksum Database Launched (Go blog) — https://go.dev/blog/module-mirror-launch
-- govulncheck documentation — https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck
-- Go Race Detector documentation — https://go.dev/doc/articles/race_detector
-- bcrypt (password hashing) — https://pkg.go.dev/golang.org/x/crypto/bcrypt
-- Go vulnerability entry example (multipart resource consumption) — https://pkg.go.dev/vuln/GO-2023-1569
+- Go Security Policy — <https://go.dev/doc/security/policy>
+- Go Release History (security fixes in patch releases) — <https://go.dev/doc/devel/release>
+- Go 1.25 Release Notes — <https://go.dev/doc/go1.25>
+- net/http (server timeouts, MaxHeaderBytes, DefaultClient) — <https://pkg.go.dev/net/http>
+- html/template (auto-escaping and trusted-template assumptions) — <https://pkg.go.dev/html/template>
+- crypto/tls (MinVersion defaults, InsecureSkipVerify warnings) — <https://pkg.go.dev/crypto/tls>
+- crypto/rand (secure randomness, token helpers) — <https://pkg.go.dev/crypto/rand>
+- crypto/subtle (constant-time comparisons) — <https://pkg.go.dev/crypto/subtle>
+- os/exec (no shell by default; command execution guidance) — <https://pkg.go.dev/os/exec>
+- unsafe (bypasses type safety) — <https://go.dev/src/unsafe/unsafe.go>
+- net/http/pprof (debug endpoints) — <https://pkg.go.dev/net/http/pprof>
+- cmd/go (module authentication via go.sum/checksum DB; env vars like GOINSECURE) — <https://pkg.go.dev/cmd/go>
+- Module Mirror and Checksum Database Launched (Go blog) — <https://go.dev/blog/module-mirror-launch>
+- govulncheck documentation — <https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck>
+- Go Race Detector documentation — <https://go.dev/doc/articles/race_detector>
+- bcrypt (password hashing) — <https://pkg.go.dev/golang.org/x/crypto/bcrypt>
+- Go vulnerability entry example (multipart resource consumption) — <https://pkg.go.dev/vuln/GO-2023-1569>
 
 OWASP Cheat Sheet Series (general web security):
-- Session Management — https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
-- CSRF Prevention — https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
-- SSRF Prevention — https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
-- XSS Prevention — https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
-- HTTP Security Response Headers — https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html
+- Session Management — <https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html>
+- CSRF Prevention — <https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html>
+- SSRF Prevention — <https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html>
+- XSS Prevention — <https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html>
+- HTTP Security Response Headers — <https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html>

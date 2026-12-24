@@ -1,3 +1,4 @@
+<!-- markdownlint-disable MD046 -->
 # Example 1: Full-Stack Engineer - E-commerce REST API
 
 ## User Input

@@ -1,3 +1,4 @@
+<!-- markdownlint-disable MD046 -->
 # Example 4: DevOps Engineer - AWS Infrastructure Setup
 
 ## User Input

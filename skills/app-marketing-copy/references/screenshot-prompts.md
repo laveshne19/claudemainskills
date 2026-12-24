@@ -51,4 +51,3 @@ Include (exact phrasing optional):
 - no watermark, no logo, no brand marks
 - no device frame, no phone mockup (unless explicitly desired)
 - avoid faces/people unless the product demands it
-

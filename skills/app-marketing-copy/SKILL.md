@@ -203,6 +203,7 @@ Professional photo editing
 **Problem:** Copy that exceeds field limits gets truncated mid-sentence, breaking the message and confusing users. Different platforms truncate at different character counts, and mobile displays show fewer characters than desktop.
 
 **Platform Limits (Enforce Strictly):**
+
 | Field | iOS | Google Play | Mobile Display |
 |-------|-----|------------|-----------------|
 | Subtitle | 30 chars | N/A |  Truncates at 30 on all devices |
@@ -267,6 +268,7 @@ Auto-remove backgrounds in seconds—no manual selection needed
 - Example: "GPU acceleration" matters; "makes editing instant" is what users want
 
 **The Translation Pattern:**
+
 | Technical Spec | User Benefit |
 |---|---|
 | "EXIF data preservation" | "Keep photo location and date intact" |

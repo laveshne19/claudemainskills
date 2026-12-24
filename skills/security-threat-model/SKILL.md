@@ -36,7 +36,6 @@ Deliver an actionable AppSec-grade threat model that is specific to the reposito
 - Describe realistic attacker capabilities based on exposure and intended usage.
 - Explicitly note non-capabilities to avoid inflated severity.
 
-
 ### 4) Enumerate threats as abuse paths
 - Prefer attacker goals that map to assets and boundaries (exfiltration, privilege escalation, integrity compromise, denial of service).
 - Classify each threat and tie it to impacted assets.
@@ -68,7 +67,6 @@ Deliver an actionable AppSec-grade threat model that is specific to the reposito
 - Confirm a maintenance plan (versioning, review cadence, update triggers, ownership) is included in the deliverable
 - Confirm that the format of the report matches closely the required output format defined in prompt template: `references/prompt-template.md`
 - Write the final Markdown to a file named `<repo-or-dir-name>-threat-model.md` (use the basename of the repo root, or the in-scope directory if you were asked to model a subpath).
-
 
 ## Common Pitfalls
 
@@ -211,9 +209,9 @@ For containerized/Kubernetes/serverless deployments:
 
 - Output contract and full prompt template: `references/prompt-template.md`
 - Optional controls/asset list: `references/security-controls-and-assets.md`
-- OWASP Top 10: https://owasp.org/Top10/
-- OWASP LLM Top 10: https://owasp.org/www-project-top-10-for-large-language-model-applications/
-- MITRE ATT&CK: https://attack.mitre.org/
+- OWASP Top 10: <https://owasp.org/Top10/>
+- OWASP LLM Top 10: <https://owasp.org/www-project-top-10-for-large-language-model-applications/>
+- MITRE ATT&CK: <https://attack.mitre.org/>
 - STRIDE methodology: Microsoft SDL Threat Modeling
 
 Only load the reference files you need. Keep the final result concise, grounded, and reviewable.

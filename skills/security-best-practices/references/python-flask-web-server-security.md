@@ -125,7 +125,7 @@ Fix:
 Note:
 - These are often used in dev mode or local testing. This is allowed. Only flag if it is clear that it is being used as the production entrypoint
 
----
+--------------------------------------------------------------------
 
 ### FLASK-DEPLOY-002: Debug mode MUST be disabled in production
 Severity: Critical
@@ -150,7 +150,7 @@ Fix:
 Note:
 - These are often used in dev mode or local testing. This is allowed. Only flag if it is clear that it is being used as the production entrypoint
 
----
+--------------------------------------------------------------------
 
 ### FLASK-CONFIG-001: SECRET_KEY must be strong, secret, and rotated safely
 Severity: High (Critical if missing in production with sessions or signing)
@@ -180,7 +180,7 @@ Fix:
 Notes:
 - If the application uses Flask sessions (cookie-based by default), `SECRET_KEY` is directly security-critical.
 
----
+--------------------------------------------------------------------
 
 ### FLASK-SESS-001: Session cookies must use secure attributes in production
 Severity: Medium
@@ -207,7 +207,7 @@ Fix:
 Notes:
 - SameSite is defense-in-depth; do not treat it as a full replacement for CSRF tokens.
 
----
+--------------------------------------------------------------------
 
 ### FLASK-SESS-002: Sessions must be bounded and resistant to fixation/replay
 Severity: Medium
@@ -232,7 +232,7 @@ Fix:
 - Clear/rotate session on login.
 - Store sensitive data server-side; store only identifiers in the session cookie.
 
----
+--------------------------------------------------------------------
 
 ### FLASK-CSRF-001: State-changing requests using cookie auth MUST be CSRF-protected
 Severity: High
@@ -244,7 +244,7 @@ Required:
 - MAY use a well-tested CSRF library/integration (form framework or middleware) rather than rolling your own.
 - MAY use additional defenses (Origin/Referer checking, SameSite cookies, Fetch Metadata headers, custom headers for AJAX/API), but tokens remain the primary defense for cookie-authenticated apps.
 If tokens are impractical, or for small applications:
-* MUST at a minimum require a custom header to be set and set the session cookie SESSION_COOKIE_SAMESITE=lax, as this is the strongest method besides requiring a form token, and may be much easier to implement.
+- MUST at a minimum require a custom header to be set and set the session cookie SESSION_COOKIE_SAMESITE=lax, as this is the strongest method besides requiring a form token, and may be much easier to implement.
 
 Insecure patterns:
 - Cookie-authenticated endpoints that change state with no CSRF protection.
@@ -262,7 +262,7 @@ Fix:
 Notes:
 - XSS can defeat CSRF protections; CSRF defenses do not replace XSS prevention.
 
----
+--------------------------------------------------------------------
 
 ### FLASK-XSS-001: Prevent reflected/stored XSS in templates and HTML generation
 Severity: High
@@ -292,7 +292,7 @@ Fix:
 - Always quote attributes.
 - Add CSP and reduce inline scripts.
 
----
+--------------------------------------------------------------------
 
 ### FLASK-SSTI-001: Never render untrusted templates (Server-Side Template Injection)
 Severity: Critical
@@ -318,7 +318,7 @@ Fix:
 - Replace with safe templating alternatives that do not evaluate code (e.g., string.Template, str.replace).
 - If templates must be user-defined, use a sandbox plus strict allowlists and heavy isolation.
 
----
+--------------------------------------------------------------------
 
 ### FLASK-HEADERS-001: Set essential security headers (in app or at the edge)
 Severity: Medium
@@ -345,7 +345,7 @@ Fix:
 - Set headers centrally (middleware / after_request) or via reverse proxy/CDN.
 - Keep CSP realistic and compatible; avoid `unsafe-inline` where possible.
 
----
+--------------------------------------------------------------------
 
 ### FLASK-LIMITS-001: Request size and form parsing limits MUST be set appropriately
 Severity: Low (Medium if file uploads / large bodies are possible)
@@ -369,7 +369,7 @@ Fix:
 - Set conservative defaults, override per-route only when needed.
 - Ensure large uploads use dedicated upload mechanisms.
 
----
+--------------------------------------------------------------------
 
 ### FLASK-HOST-001: Host header must be validated in production
 Severity: Low (depends on app’s use of external URLs)
@@ -390,7 +390,7 @@ Fix:
 - Set `TRUSTED_HOSTS` to your expected domains (and required subdomains).
 - Ensure external URL generation uses trusted host/scheme.
 
----
+--------------------------------------------------------------------
 
 ### FLASK-PROXY-001: Reverse proxy trust must be configured correctly
 Severity: Medium (High if relying on IPs for auth)
@@ -411,7 +411,7 @@ Fix:
 - Configure `ProxyFix` (or platform-specific settings) with correct hop counts.
 - Keep `TRUSTED_HOSTS` in place even behind proxies.
 
----
+--------------------------------------------------------------------
 
 ### FLASK-PATH-001: Prevent path traversal and unsafe file serving
 Severity: High
@@ -441,7 +441,7 @@ Fix:
 
 Note: `safe_join` is imported from `werkzeug.security`
 
----
+--------------------------------------------------------------------
 
 ### FLASK-UPLOAD-001: File uploads must be validated, stored safely, and served safely
 Severity: High
@@ -467,7 +467,7 @@ Fix:
 - Implement allowlist validation + safe storage + safe serving.
 - Add scanning / quarantine if applicable.
 
----
+--------------------------------------------------------------------
 
 ### FLASK-INJECT-001: Prevent SQL injection (use parameterized queries / ORM)
 Severity: High
@@ -488,7 +488,7 @@ Fix:
 - Replace with parameterized queries or ORM query APIs.
 - Validate types (e.g., int IDs) before querying.
 
----
+--------------------------------------------------------------------
 
 ### FLASK-INJECT-002: Prevent OS command injection
 Severity: Critical to High (depends on exposure)
@@ -515,7 +515,7 @@ Fix:
 - Use library APIs instead of shell commands.
 - If unavoidable, hard-code the command and allowlist validated parameters. If supported by the subcommand, try to keep user values after `--` to prevent them being processed as command line flags.
 
----
+--------------------------------------------------------------------
 
 ### FLASK-SSRF-001: Prevent server-side request forgery (SSRF) in outbound HTTP
 Severity: Medium
@@ -531,8 +531,6 @@ Required:
 - MUST NOT allow non http/https protocols (ie file: etc)
 - SHOULD set timeouts and restrict redirects.
 
-
-
 Insecure patterns:
 - `requests.get(request.args["url"])`
 - Webhooks/preview/fetch endpoints that accept arbitrary URLs.
@@ -546,7 +544,7 @@ Fix:
 - Enforce allowlists and network egress controls.
 - Add strict parsing and IP resolution checks; set timeouts; disable redirects if not needed.
 
----
+--------------------------------------------------------------------
 
 ### FLASK-REDIRECT-001: Prevent open redirects
 Severity: Low
@@ -566,7 +564,7 @@ Fix:
 - Only allow relative paths or allowlisted domains.
 - Fall back to a safe default if validation fails.
 
----
+--------------------------------------------------------------------
 
 ### FLASK-HTTP-001: Use HTTP methods safely; do not change state via GET; avoid secrets in URLs
 Severity: Medium
@@ -588,7 +586,7 @@ Fix:
 - Move state changes to non-GET methods.
 - Move sensitive values to secure channels (POST bodies, headers) and protect them.
 
----
+--------------------------------------------------------------------
 
 ### FLASK-CORS-001: CORS must be explicit and least-privilege
 Severity: Medium (High if misconfigured with credentials)
@@ -613,7 +611,7 @@ Fix:
 - Use a strict origin allowlist and minimal methods/headers.
 - Ensure cookie-authenticated endpoints are not exposed cross-origin unless necessary.
 
----
+--------------------------------------------------------------------
 
 ### FLASK-SUPPLY-001: Dependency and patch hygiene (focus on security-relevant deps)
 Severity: Low
@@ -672,34 +670,34 @@ Always try to confirm:
 ## 6) Sources (accessed 2026-01-26)
 
 Primary framework documentation:
-- Flask Docs: Deploying to Production — https://flask.palletsprojects.com/en/stable/deploying/
-- Flask Docs: Debugging Application Errors — https://flask.palletsprojects.com/en/stable/debugging/
-- Flask Docs: Configuration Handling — https://flask.palletsprojects.com/en/stable/config/
-- Flask Docs: Security Considerations — https://flask.palletsprojects.com/en/stable/web-security/
-- Flask Docs: Tell Flask it is Behind a Proxy — https://flask.palletsprojects.com/en/stable/deploying/proxy_fix/
-- Flask API Docs: Sessions — https://flask.palletsprojects.com/en/stable/api/#sessions
+- Flask Docs: Deploying to Production — <https://flask.palletsprojects.com/en/stable/deploying/>
+- Flask Docs: Debugging Application Errors — <https://flask.palletsprojects.com/en/stable/debugging/>
+- Flask Docs: Configuration Handling — <https://flask.palletsprojects.com/en/stable/config/>
+- Flask Docs: Security Considerations — <https://flask.palletsprojects.com/en/stable/web-security/>
+- Flask Docs: Tell Flask it is Behind a Proxy — <https://flask.palletsprojects.com/en/stable/deploying/proxy_fix/>
+- Flask API Docs: Sessions — <https://flask.palletsprojects.com/en/stable/api/#sessions>
 
 Werkzeug documentation & advisories:
-- Werkzeug Docs: Utilities (send_file / send_from_directory / safe_join / secure_filename / password hashing) — https://werkzeug.palletsprojects.com/en/stable/utils/
-- GitHub Advisory: CVE-2025-66221 (Werkzeug safe_join Windows device names) — https://github.com/advisories/GHSA-hgf8-39gv-g3f2
+- Werkzeug Docs: Utilities (send_file / send_from_directory / safe_join / secure_filename / password hashing) — <https://werkzeug.palletsprojects.com/en/stable/utils/>
+- GitHub Advisory: CVE-2025-66221 (Werkzeug safe_join Windows device names) — <https://github.com/advisories/GHSA-hgf8-39gv-g3f2>
 
 OWASP Cheat Sheet Series:
-- Session Management — https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
-- CSRF Prevention — https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
-- XSS Prevention — https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
-- Input Validation — https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html
-- SQL Injection Prevention — https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
-- Injection Prevention — https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html
-- OS Command Injection Defense — https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html
-- SSRF Prevention — https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
-- File Upload — https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html
-- Unvalidated Redirects — https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html
-- HTTP Headers — https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html
+- Session Management — <https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html>
+- CSRF Prevention — <https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html>
+- XSS Prevention — <https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html>
+- Input Validation — <https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html>
+- SQL Injection Prevention — <https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html>
+- Injection Prevention — <https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html>
+- OS Command Injection Defense — <https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html>
+- SSRF Prevention — <https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html>
+- File Upload — <https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html>
+- Unvalidated Redirects — <https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html>
+- HTTP Headers — <https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html>
 
 Template safety references:
-- Jinja: Sandbox (rendering untrusted templates) — https://jinja.palletsprojects.com/en/stable/sandbox/
-- OWASP WSTG: Testing for Server-Side Template Injection — https://owasp.org/www-project-web-security-testing-guide/v41/4-Web_Application_Security_Testing/07-Input_Validation_Testing/18-Testing_for_Server_Side_Template_Injection
-- PortSwigger Web Security Academy: Server-side template injection — https://portswigger.net/web-security/server-side-template-injection
+- Jinja: Sandbox (rendering untrusted templates) — <https://jinja.palletsprojects.com/en/stable/sandbox/>
+- OWASP WSTG: Testing for Server-Side Template Injection — <https://owasp.org/www-project-web-security-testing-guide/v41/4-Web_Application_Security_Testing/07-Input_Validation_Testing/18-Testing_for_Server_Side_Template_Injection>
+- PortSwigger Web Security Academy: Server-side template injection — <https://portswigger.net/web-security/server-side-template-injection>
 
 HTTP semantics:
-- RFC 9110: HTTP Semantics (safe methods) — https://www.rfc-editor.org/rfc/rfc9110
+- RFC 9110: HTTP Semantics (safe methods) — <https://www.rfc-editor.org/rfc/rfc9110>

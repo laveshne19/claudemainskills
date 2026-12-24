@@ -114,7 +114,7 @@ Your mission is to help design and implement robust, scalable REST APIs that fol
 **Expected Response Structure:**
 ```
 POST /auth/login
-Request: { email: "user@example.com", password: "..." }
+Request: { email: "<user@example.com>", password: "..." }
 Response: { accessToken: "...", refreshToken: "...", expiresIn: 3600 }
 
 POST /auth/refresh

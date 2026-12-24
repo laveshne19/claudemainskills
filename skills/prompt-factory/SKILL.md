@@ -137,13 +137,13 @@ See `references/examples.md` for complete examples of each format.
 
 Before delivery, validate:
 
-1.  XML Structure valid (if XML format)
-2.  Completeness — All questions incorporated
-3.  Token Count optimal (core: 3-6K, advanced: 8-12K)
-4.  No Placeholders — All `[...]` filled
-5.  Actionable Workflow — Clear, executable steps
-6.  Best Practices applied contextually
-7.  Examples present (minimum 2)
+1. XML Structure valid (if XML format)
+2. Completeness — All questions incorporated
+3. Token Count optimal (core: 3-6K, advanced: 8-12K)
+4. No Placeholders — All `[...]` filled
+5. Actionable Workflow — Clear, executable steps
+6. Best Practices applied contextually
+7. Examples present (minimum 2)
 
 **If validation fails:** Fix before delivery.
 

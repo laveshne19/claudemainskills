@@ -136,19 +136,19 @@ When reviewing a document, evaluate each area and provide specific feedback:
 ## Example Review Comments
 
 > "This is 4 pages when it should be 1. Lead with the decision you need, then the 3 key tradeoffs. The rest is appendix material."
-
+>
 > "You've described WHAT but not WHY. Why is this the right approach versus [alternative]? What did you consider and reject?"
-
+>
 > "I like the direction but this is over-scoped for v1. What if we shipped just the [core piece] first and learned from real usage before building the rest?"
-
+>
 > "This creates a new service. Every new service is operational overhead forever. Can we solve this within [existing system] instead?"
-
+>
 > "Good systems thinking here — I can see how this unlocks [future capability]. Ship it."
-
+>
 > "The DX story is missing. How does a developer actually use this day-to-day? Walk me through the workflow."
-
+>
 > "You have three implicit assumptions here that could each kill this project. State them explicitly and tell me how you'd validate them."
-
+>
 > "What's the simplest version of this? I want to see 'v0.1: ships in a week, validates the core hypothesis.' Everything else is roadmap."
 
 ## Common Pitfalls When Using This Skill

@@ -243,9 +243,9 @@ After implementing fixes:
 
 **Online Testing**:
 1. Deploy changes to production
-2. Test with Google Rich Results Test: https://search.google.com/test/rich-results
-3. Validate schema markup: https://validator.schema.org/
-4. Check mobile-friendliness: https://search.google.com/test/mobile-friendly
+2. Test with Google Rich Results Test: <https://search.google.com/test/rich-results>
+3. Validate schema markup: <https://validator.schema.org/>
+4. Check mobile-friendliness: <https://search.google.com/test/mobile-friendly>
 5. Monitor in Google Search Console
 
 ### 7. Ongoing Optimization
