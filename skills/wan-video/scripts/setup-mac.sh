@@ -3,9 +3,12 @@
 #
 # Usage:  bash setup-mac.sh [install-dir]      (default: ~/wan-mac)
 #
-# Downloads about 18 GB. Safe to run again: finished steps are skipped and
-# interrupted downloads resume. Only the 5B model is installed, because the
-# 14B models (T2V, I2V, S2V, Animate) need far more memory than a laptop has.
+# With 24 GB of memory or more it installs the full 5B model (about 18 GB).
+# With 16 to 23 GB it installs the compressed GGUF version instead (about
+# 9 GB), which is the only one that fits in that much memory.
+# Safe to run again: finished steps are skipped and interrupted downloads
+# resume. The 14B models (T2V, I2V, S2V, Animate) are not installed, because
+# they need far more memory than a laptop has.
 set -euo pipefail
 
 DIR="${1:-$HOME/wan-mac}"
@@ -23,8 +26,10 @@ say "Chip: $(sysctl -n machdep.cpu.brand_string), memory: ${MEM_GB} GB, free dis
 
 [ "$MEM_GB" -ge 16 ] || die "${MEM_GB} GB of memory is too little. The 5B model needs 16 GB at the very least, 32 GB to be comfortable."
 [ "$FREE_GB" -ge 30 ] || die "only ${FREE_GB} GB free. About 30 GB is needed for the models and ComfyUI."
-if [ "$MEM_GB" -lt 32 ]; then
-  say "Note: with ${MEM_GB} GB the model will run, but slowly, and may fail on longer clips. Close other apps while rendering."
+if [ "$MEM_GB" -ge 24 ]; then MODE=full; else MODE=lite; fi
+say "Install mode: $MODE"
+if [ "$MODE" = lite ]; then
+  say "Note: ${MEM_GB} GB is the minimum. The compressed model will be used. Close other apps while rendering and keep clips short."
 fi
 
 PY=""
@@ -62,22 +67,32 @@ print(f"[wan-mac] torch {torch.__version__}, Apple GPU available: {ok}")
 raise SystemExit(0 if ok else 1)
 PY
 
-fetch() {  # fetch <path inside the HF repo> <ComfyUI models subfolder>
-  local src="$1" sub="$2" name
+fetch() {  # fetch <HF repo> <path inside the repo> <ComfyUI models subfolder>
+  local repo="$1" src="$2" sub="$3" name
   name="$(basename "$src")"
   if [ -s "ComfyUI/models/$sub/$name" ]; then
     say "Already have $name"
     return
   fi
   say "Downloading $name"
-  venv/bin/huggingface-cli download "$HF_REPO" "$src" --local-dir "$DIR/hf-cache"
+  venv/bin/huggingface-cli download "$repo" "$src" --local-dir "$DIR/hf-cache"
   mkdir -p "ComfyUI/models/$sub"
   mv "$DIR/hf-cache/$src" "ComfyUI/models/$sub/$name"
 }
 
-fetch split_files/vae/wan2.2_vae.safetensors                          vae
-fetch split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors text_encoders
-fetch split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors     diffusion_models
+fetch "$HF_REPO" split_files/vae/wan2.2_vae.safetensors vae
+if [ "$MODE" = full ]; then
+  fetch "$HF_REPO" split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors text_encoders
+  fetch "$HF_REPO" split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors diffusion_models
+else
+  if [ ! -d ComfyUI/custom_nodes/ComfyUI-GGUF/.git ]; then
+    say "Adding the GGUF loader to ComfyUI"
+    git clone --depth 1 https://github.com/city96/ComfyUI-GGUF.git ComfyUI/custom_nodes/ComfyUI-GGUF
+  fi
+  venv/bin/pip install --quiet -r ComfyUI/custom_nodes/ComfyUI-GGUF/requirements.txt
+  fetch city96/umt5-xxl-encoder-gguf umt5-xxl-encoder-Q5_K_M.gguf text_encoders
+  fetch QuantStack/Wan2.2-TI2V-5B-GGUF Wan2.2-TI2V-5B-Q5_K_M.gguf unet
+fi
 rm -rf "$DIR/hf-cache"
 
 cat > start-comfy.sh <<EOF
@@ -90,4 +105,9 @@ chmod +x start-comfy.sh
 
 say "Done. Start it with:  $DIR/start-comfy.sh"
 say "In ComfyUI choose Workflow, Browse Templates, Video, 'Wan 2.2 5B video generation'."
-say "For a first test use 480x832, 33 frames. Expect several minutes for a short clip."
+if [ "$MODE" = lite ]; then
+  say "Lite mode: in that workflow swap 'Load Diffusion Model' for 'Unet Loader (GGUF)' and 'Load CLIP' for 'CLIPLoader (GGUF)', type wan."
+  say "For a first test use 480x832, 25 frames. Expect a long wait, possibly 15 minutes or more."
+else
+  say "For a first test use 480x832, 33 frames. Expect several minutes for a short clip."
+fi

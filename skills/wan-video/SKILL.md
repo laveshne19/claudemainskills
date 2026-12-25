@@ -138,8 +138,10 @@ bash skills/wan-video/scripts/setup-mac.sh        # installs to ~/wan-mac, about
 ```
 
 The script checks the chip, memory and free disk first and stops with a plain
-reason if the Mac cannot run the model. It needs 16 GB of memory at the very
-least and 32 GB to be comfortable. Only the 5B model is installed: the 14B
+reason if the Mac cannot run the model. With 24 GB of memory or more it
+installs the full 5B model. With 16 to 23 GB it installs the compressed GGUF
+build (Q5_K_M) and the ComfyUI-GGUF loader instead, because the full model does
+not fit. Only the 5B model is installed: the 14B
 models (T2V, I2V, S2V, Animate) need more memory than a laptop has. Expect
 several minutes for a short 480p clip. The script has not been run on every
 Mac, so confirm one finished clip before relying on it.
