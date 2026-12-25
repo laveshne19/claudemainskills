@@ -127,6 +127,23 @@ render the keeper at full quality with the same seed and prompt.
 character image into a folder of pose, face, and mask files. The command is in
 the Wan2.2 README under "Run Wan-Animate"; pass its output as `--src-root`.
 
+### Running on an Apple Silicon Mac
+
+A Mac has no NVIDIA card, so `generate.py` from the Wan2.2 repository does not
+run there. The working route is ComfyUI with the TI2V-5B model:
+
+```bash
+bash skills/wan-video/scripts/setup-mac.sh        # installs to ~/wan-mac, about 18 GB
+~/wan-mac/start-comfy.sh                          # then open http://127.0.0.1:8188
+```
+
+The script checks the chip, memory and free disk first and stops with a plain
+reason if the Mac cannot run the model. It needs 16 GB of memory at the very
+least and 32 GB to be comfortable. Only the 5B model is installed: the 14B
+models (T2V, I2V, S2V, Animate) need more memory than a laptop has. Expect
+several minutes for a short 480p clip. The script has not been run on every
+Mac, so confirm one finished clip before relying on it.
+
 ### 5. Deliver
 
 Check the file exists and plays (`ffprobe`), look at a frame or two, then hand
