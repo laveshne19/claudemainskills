@@ -38,6 +38,10 @@ for c in python3.12 python3.11 python3.13 python3; do
     PY="$c"; break
   fi
 done
+# Macs often have only a too-new python3 on the PATH; uv may hold a usable one.
+if [ -z "$PY" ] && command -v uv >/dev/null 2>&1; then
+  PY="$(uv python find --system '>=3.10,<3.14' 2>/dev/null || true)"
+fi
 [ -n "$PY" ] || die "Python 3.10 to 3.13 not found. Install it with: brew install python@3.12"
 command -v git >/dev/null 2>&1 || die "git not found. Install the Xcode command line tools with: xcode-select --install"
 
@@ -75,7 +79,10 @@ fetch() {  # fetch <HF repo> <path inside the repo> <ComfyUI models subfolder>
     return
   fi
   say "Downloading $name"
-  venv/bin/huggingface-cli download "$repo" "$src" --local-dir "$DIR/hf-cache"
+  # Newer huggingface_hub ships "hf"; older ones only "huggingface-cli".
+  local hf=venv/bin/hf
+  [ -x "$hf" ] || hf=venv/bin/huggingface-cli
+  "$hf" download "$repo" "$src" --local-dir "$DIR/hf-cache"
   mkdir -p "ComfyUI/models/$sub"
   mv "$DIR/hf-cache/$src" "ComfyUI/models/$sub/$name"
 }
