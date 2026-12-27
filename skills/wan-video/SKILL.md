@@ -159,6 +159,7 @@ When a person in the clip speaks, drive the mouth from the voice track:
 ```bash
 mkdir -p ~/.cache/wan-video/lipsync && cd ~/.cache/wan-video/lipsync
 curl -L -o wav2lip_gan.onnx https://huggingface.co/bluefoxcreation/Wav2lip-Onnx/resolve/main/wav2lip_gan.onnx
+curl -L -o wav2lip.onnx https://huggingface.co/bluefoxcreation/Wav2lip-Onnx/resolve/main/wav2lip.onnx
 curl -L -o gfpgan_1.4.onnx https://huggingface.co/facefusion/models-3.0.0/resolve/main/gfpgan_1.4.onnx
 curl -L -o yunet.onnx https://huggingface.co/opencv/face_detection_yunet/resolve/main/face_detection_yunet_2023mar.onnx
 
@@ -168,7 +169,12 @@ python3 scripts/lipsync-measure.py out.mp4 voice.wav          # lag must be with
 
 Needs `onnxruntime`, `opencv-python`, `numpy`, `scipy` and `ffmpeg`. The clip is looped back and
 forth to cover the voice, so a 5 second Wan clip is enough for any sentence. Use clips where the
-face looks at the camera; profile shots sync poorly. Always run the measure step before shipping.
+face looks at the camera; profile shots sync poorly.
+
+**The base clip must show a calm face with closed lips.** Never prompt Wan for a person who is
+talking or smiling when the clip will be lip synced: the clip's own mouth and smile fight the
+driven mouth and the result looks doubled. Prompt for "lips gently closed, silent, calm
+expression, blinks naturally, very small head nods". Always run the measure step before shipping.
 
 ## Product Catalogue
 

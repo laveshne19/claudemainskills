@@ -10,6 +10,7 @@ from scipy.io import wavfile
 D = os.path.dirname(os.path.abspath(__file__))
 M = os.environ.get("LIPSYNC_MODELS", os.path.expanduser("~/.cache/wan-video/lipsync"))
 SR, NFFT, HOP, NMEL = 16000, 800, 200, 80
+EYE_LO, EYE_HI = float(os.environ.get("EYE_LO", -2)), float(os.environ.get("EYE_HI", -1))
 
 def mel_basis():
     def hz2mel(f): return 2595 * np.log10(1 + f / 700.0)
@@ -70,7 +71,8 @@ def main():
     boxes = np.array([b if b is not None else first for b in boxes], float)
     k = 5; padb = np.pad(boxes, ((k // 2, k // 2), (0, 0)), mode="edge")
     boxes = np.stack([padb[i:i + k].mean(0) for i in range(len(boxes))])
-    sess = ort.InferenceSession(os.path.join(M, "wav2lip_gan.onnx"), providers=["CPUExecutionProvider"])
+    sess = ort.InferenceSession(os.path.join(M, "wav2lip.onnx"), providers=["CPUExecutionProvider"])
+    sess2 = ort.InferenceSession(os.path.join(M, "wav2lip_gan.onnx"), providers=["CPUExecutionProvider"])
     OW, OH = (1080, 1920) if HD else (w, h)
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{OW}x{OH}", "-r", str(fps), "-i", "-", "-c:v", "libx264", "-crf", "13", "-pix_fmt", "yuv420p", "-an", out], stdin=subprocess.PIPE)
     if HD:
@@ -79,6 +81,8 @@ def main():
         sc = OH / h; xo = (w * sc - OW) / 2
         yy, xx = np.mgrid[0:512, 0:512]; fm = np.clip(1.25 - np.sqrt(((xx - 256) / 150.0) ** 2 + ((yy - 275) / 195.0) ** 2), 0, 1)
         fm = (cv2.GaussianBlur(np.clip(fm * 4, 0, 1).astype(np.float32), (0, 0), 12) * 0.9)[..., None]
+        up = np.clip((305 - yy) / 45.0, 0, 1).astype(np.float32)[..., None]      # 1 above the nose, 0 below
+        eyeD = []
     def emit(f, box):
         if HD:
             f = cv2.resize(f, (int(round(w * sc)), OH), interpolation=cv2.INTER_LANCZOS4)[:, int(xo):int(xo) + OW]
@@ -89,7 +93,12 @@ def main():
                 c = cv2.resize(f[b:b + S, a:a + S], (512, 512), interpolation=cv2.INTER_CUBIC)
                 o = gf.run(None, {gname: ((c[:, :, ::-1].astype(np.float32) / 255 - 0.5) / 0.5).transpose(2, 0, 1)[None]})[0][0]
                 o = ((o.transpose(1, 2, 0).clip(-1, 1) + 1) * 127.5)[:, :, ::-1]
-                bl = cv2.resize((o * fm + c * (1 - fm)).astype(np.uint8), (S, S), interpolation=cv2.INTER_AREA)
+                e = cv2.GaussianBlur(c[185:260, 130:382].mean(2).astype(np.float32), (0, 0), 3)
+                if not eyeD: emit.ref = e                                         # first frame: eyes open
+                d = float(np.abs(e - emit.ref).mean()); eyeD.append(d)
+                k = float(np.clip((EYE_HI - d) / (EYE_HI - EYE_LO), 0, 1))       # blink: keep her own eyes
+                m = fm * (1 - up * (1 - k))
+                bl = cv2.resize((o * m + c * (1 - m)).astype(np.uint8), (S, S), interpolation=cv2.INTER_AREA)
                 f[b:b + S, a:a + S] = bl
         enc.stdin.write(np.ascontiguousarray(f).tobytes())
     mask = np.zeros((96, 96), np.float32); mask[50:, 5:91] = 1; mask = cv2.GaussianBlur(mask, (0, 0), 3); mask[60:90, 12:84] = 1; mask = mask[..., None]
@@ -106,11 +115,14 @@ def main():
             crops.append(c); mels.append(m); meta.append((f, x1, y1, x2, y2))
         c = np.array(crops, np.float32) / 255.0; mk = c.copy(); mk[:, 48:] = 0
         vin = np.concatenate([mk, c], 3).transpose(0, 3, 1, 2)
-        g = sess.run(None, {"mel": np.array(mels)[:, None], "vid": vin})[0].transpose(0, 2, 3, 1)
+        feed = {"mel": np.array(mels)[:, None], "vid": vin}
+        g = (0.6 * sess.run(None, feed)[0] + 0.4 * sess2.run(None, feed)[0]).transpose(0, 2, 3, 1)   # sync model + sharper model
         for (f, x1, y1, x2, y2), gi, ci in zip(meta, g, c):
             bl = gi * mask + ci * (1 - mask)
             p = cv2.resize((np.clip(bl, 0, 1) * 255).astype(np.uint8), (x2 - x1, y2 - y1), interpolation=cv2.INTER_LANCZOS4)
             f[y1:y2, x1:x2] = p; emit(f, np.array([x1, y1, x2, y2], float))
-    enc.stdin.close(); enc.wait(); os.remove(v25); print("saved", out, "frames", n, "fps", fps, "box", boxes[0].round().tolist())
+    enc.stdin.close(); enc.wait(); os.remove(v25)
+    if HD and eyeD: print("eye diff pct", np.percentile(eyeD, [5, 25, 50, 75, 90, 95, 100]).round(1).tolist())
+    print("saved", out, "frames", n, "fps", fps, "box", boxes[0].round().tolist())
 
 main()
