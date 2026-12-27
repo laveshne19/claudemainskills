@@ -152,6 +152,24 @@ Check the file exists and plays (`ffprobe`), look at a frame or two, then hand
 over the path with the model, seed, and prompt used so the take can be
 reproduced or varied.
 
+### Talking presenter with lip sync (CPU, no GPU allowance)
+
+When a person in the clip speaks, drive the mouth from the voice track:
+
+```bash
+mkdir -p ~/.cache/wan-video/lipsync && cd ~/.cache/wan-video/lipsync
+curl -L -o wav2lip_gan.onnx https://huggingface.co/bluefoxcreation/Wav2lip-Onnx/resolve/main/wav2lip_gan.onnx
+curl -L -o gfpgan_1.4.onnx https://huggingface.co/facefusion/models-3.0.0/resolve/main/gfpgan_1.4.onnx
+curl -L -o yunet.onnx https://huggingface.co/opencv/face_detection_yunet/resolve/main/face_detection_yunet_2023mar.onnx
+
+python3 scripts/lipsync.py clip.mp4 voice.wav out.mp4 --hd   # 25 fps, 1080x1920, sharpened face
+python3 scripts/lipsync-measure.py out.mp4 voice.wav          # lag must be within 40 ms
+```
+
+Needs `onnxruntime`, `opencv-python`, `numpy`, `scipy` and `ffmpeg`. The clip is looped back and
+forth to cover the voice, so a 5 second Wan clip is enough for any sentence. Use clips where the
+face looks at the camera; profile shots sync poorly. Always run the measure step before shipping.
+
 ## Product Catalogue
 
 Product videos pull names, features, prices, and photos from a catalogue JSON
