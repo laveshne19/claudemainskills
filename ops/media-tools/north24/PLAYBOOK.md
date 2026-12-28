@@ -70,7 +70,7 @@ Tools in `/home/user/tools/north24/card/`:
 - Log every post in `/home/user/reels/north24/posted/log.jsonl` and never repeat a slug.
 
 Accounts: Instagram `<NORTH24_INSTAGRAM_ACCOUNT>` (must resolve to `north24_official`), Facebook
-`<FACEBOOK_ACCOUNT>` with page_id `<NORTH24_PAGE_ID>`. YouTube `<YOUTUBE_ACCOUNT>`: channel not yet
+`<FACEBOOK_ACCOUNT>` with page_id `<NORTH24_PAGE_ID>`. YouTube `<YOUTUBE_ACCOUNT>` is the channel "North24 news" (id <CHANNEL_ID>, confirmed 28 Dec from the connection record). Uploads failed on 28 Dec because the shared daily upload quota of the connector was used up; try once per reel run. Old note: channel not yet
 verified (API quota was exhausted on 28 Dec); verify the channel name before the first upload.
 LinkedIn `<LINKEDIN_ACCOUNT>` is the owner's personal profile and has no company page access: do not
 post news there.
@@ -79,3 +79,14 @@ Story choice: prefer Chandigarh, Punjab, Haryana, Himachal, J&K, Delhi, then big
 Skip deaths of private individuals, suicides, crime against named private people, and anything where the
 headline is an unproven allegation against a named person. Every word on the card comes from the
 North 24 article's own headline and summary; add nothing.
+
+## Presenter news reel (added 28 Dec 2026): the main video format
+
+`python3 /home/user/tools/north24/presenter/build.py spec.json OUT.mp4` makes a 25 to 35 second reel of the
+presenter speaking the report with lip sync, pop-up panels, captions and a lower third. About 15 minutes.
+spec: {"tag","strap","dateline","lines":[{"say","title","body","big"?,"cap"}, ..., {"say","end":true,"cap"}]}.
+Five lines: a question hook, the fact, the rule or number, the reason, then "follow North twenty four".
+Spell numbers and dates in words in "say". Every line comes from the article. Then run
+`python3 /home/user/tools/lipsync/measure.py OUT.mp4 OUT.mp4.voice.wav` (lag within 40 ms) and look at a frame sheet.
+Needs the voice tool in the scratchpad tts folder and /home/user/tools/lipsync models; if either is missing,
+fall back to card/reel.js and say so.
