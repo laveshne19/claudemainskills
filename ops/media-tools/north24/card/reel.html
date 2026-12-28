@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anek;src:url(anek.woff2)}*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;background:#05070F;font-family:Anek,sans-serif;color:#fff;overflow:hidden}
+#bg{position:absolute;inset:-90px;background:radial-gradient(950px 950px at 50% 40%,#1B2A66,#05070F 70%)}
+.top{position:absolute;top:150px;left:60px;right:60px;display:flex;align-items:center;gap:18px}
+.top img{width:96px;height:96px}.brand{font-size:58px;font-weight:700}
+.tag{margin-left:auto;background:#E8195F;border-radius:44px;padding:10px 30px;font-size:34px;font-weight:600;text-transform:uppercase}
+.sc{position:absolute;left:64px;right:64px;top:330px;bottom:430px;display:flex;flex-direction:column;justify-content:center;opacity:0}
+.bar{width:140px;height:12px;border-radius:6px;background:#19CFA0;margin-bottom:36px;transform-origin:left}
+h1{font-weight:700;line-height:1.1}h1 span{display:inline-block;opacity:0}
+.big{font-size:300px;font-weight:700;line-height:1;color:#19CFA0}.lab{font-size:64px;font-weight:600;color:#D5DCF2;margin-top:10px;line-height:1.2}
+.sub{font-size:60px;line-height:1.28;color:#E6ECFB;font-weight:500}
+.end{align-items:center;text-align:center}.end .u{font-size:100px;font-weight:700;color:#19CFA0;margin-top:26px}
+.foot{position:absolute;bottom:150px;left:50px;right:50px;text-align:center;font-size:30px;color:#9FB0DC}
+</style></head><body><div id="bg"></div>
+<div class="top"><img src="logo.png"><div class="brand">North 24</div><div class="tag" id="tag"></div></div>
+<div class="sc" id="s1"><div class="bar" id="bar"></div><h1 id="h"></h1></div>
+<div class="sc" id="s2" style="align-items:center;text-align:center"><div class="big" id="big"></div><div class="lab" id="lab"></div></div>
+<div class="sc" id="s3"><div class="sub" id="sub"></div></div>
+<div class="sc end" id="s4"><img src="logo.png" style="width:210px;height:210px"><div style="font-size:66px;font-weight:700;margin-top:30px">Full story on</div><div class="u">north24.in</div></div>
+<div class="foot" id="foot"></div>
+<script>
+const S=SPEC, e=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+document.getElementById('tag').textContent=S.tag;document.getElementById('foot').textContent=S.dateline;
+const h=document.getElementById('h');S.headline.split(' ').forEach(w=>{const s=document.createElement('span');s.textContent=w;h.appendChild(s);h.appendChild(document.createTextNode(' '))});
+let fs=118;h.style.fontSize=fs+'px';while(h.scrollHeight>820&&fs>64){fs-=4;h.style.fontSize=fs+'px'}
+document.getElementById('lab').textContent=S.big_label||'';document.getElementById('sub').textContent=S.sub;
+const hasBig=!!S.big, T=hasBig?[[0,4.6],[4.6,7.6],[7.6,10.6],[10.6,13.2]]:[[0,5.2],[-1,-1],[5.2,9.4],[9.4,12]];
+window.TOTAL=hasBig?13.2:12;window.CUTS=T.filter(x=>x[0]>0).map(x=>x[0]);
+const m=String(S.big||'').match(/^([\d,.]+)(.*)$/);
+window.setT=t=>{T.forEach(([a,b],i)=>{const el=document.getElementById('s'+(i+1)),lt=t-a;el.style.opacity=(a<0||lt<0||t>=b)?0:Math.min(e(lt/0.25),e((b-t)/0.2));el.style.transform=`scale(${0.94+0.06*e(lt/0.4)+0.02*Math.max(0,lt)/(b-a||1)})`});
+ document.getElementById('bar').style.transform=`scaleX(${e(t/0.5)})`;
+ h.querySelectorAll('span').forEach((s,k)=>{const p=e((t-0.25-k*0.13)/0.3);s.style.opacity=p;s.style.transform=`translateY(${(1-p)*26}px)`});
+ if(hasBig){const p=e((t-4.7)/0.9);document.getElementById('big').textContent=m?(Math.round(parseFloat(m[1].replace(/,/g,''))*p).toLocaleString('en-IN')+m[2]):S.big}
+ document.getElementById('bg').style.transform=`scale(${1+0.06*t/window.TOTAL})`};
+</script></body></html>

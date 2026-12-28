@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anek;src:url(anek.woff2)}*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;background:#05070F;font-family:Anek,sans-serif;color:#fff;overflow:hidden}
+#bg{position:absolute;inset:-80px;background:radial-gradient(900px 900px at 50% 42%,#1B2A66,#05070F 70%)}
+.top{position:absolute;top:150px;left:60px;right:60px;text-align:center;font-size:62px;font-weight:700;line-height:1.15;background:#fff;color:#0A0F22;border-radius:22px;padding:22px 28px}
+.sc{position:absolute;left:60px;right:60px;top:480px;bottom:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0}
+.yr{font-size:110px;font-weight:700;color:#9FB0DC;letter-spacing:4px}.pty{font-size:90px;font-weight:700;margin-top:10px}
+.num{font-size:520px;font-weight:700;line-height:.95;color:#19CFA0}.lab{font-size:70px;font-weight:600;color:#D5DCF2}
+.row{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:92px;font-weight:700;padding:26px 44px;margin:14px 0;border-radius:26px;background:#0E1740;border-left:18px solid;opacity:0}
+.row b{font-size:150px;line-height:1}
+.pill{font-size:44px;background:#1D2A52;border-radius:22px;padding:12px 30px;margin-top:26px;color:#D5DCF2}
+.brand{position:absolute;bottom:210px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:20px;font-size:60px;font-weight:700}
+.brand img{width:100px;height:100px}.foot{position:absolute;bottom:130px;left:40px;right:40px;text-align:center;font-size:28px;color:#9FB0DC}
+</style></head><body><div id="bg"></div>
+<div class="top" id="top">Chandigarh, five years apart</div>
+<div class="sc" id="s1"><div class="yr">2021</div><div class="pty">AAP</div><div class="num" id="n1">14</div><div class="lab">seats · largest party</div></div>
+<div class="sc" id="s2"><div class="yr">2026</div><div class="pty">AAP</div><div class="num" id="n2" style="color:#E8195F">14</div><div class="lab">seats</div></div>
+<div class="sc" id="s3"><div class="row" style="border-color:#FF8A1F"><span>BJP</span><b style="color:#FF8A1F">17</b></div><div class="row" style="border-color:#2FA8FF"><span>Congress</span><b style="color:#2FA8FF">12</b></div><div class="row" style="border-color:#19CFA0"><span>AAP</span><b style="color:#19CFA0">2</b></div><div class="pill">31 of 35 wards declared · majority 18</div></div>
+<div class="sc" id="s4"><div style="font-size:120px;font-weight:700;line-height:1.1">The voter<br>has spoken.</div><div style="font-size:64px;color:#19CFA0;font-weight:700;margin-top:40px">Full results on north24.in</div></div>
+<div class="brand"><img src="logo.png">North 24</div><div class="foot">Chandigarh MC Election 2026 · figures as of 27 Dec, 10:21 am · Source: North 24 live election page</div>
+<script>
+const e=x=>x<0?0:x>1?1:1-Math.pow(1-x,3), T=[[0,2.6],[2.6,5.6],[5.6,9.6],[9.6,12.4]];window.TOTAL=12.4;
+window.setT=t=>{T.forEach(([a,b],i)=>{const el=document.getElementById('s'+(i+1)),lt=t-a;el.style.opacity=(lt<0||t>b)?0:Math.min(e(lt/0.25),e((b-t)/0.2));el.style.transform=`scale(${0.9+0.1*e(lt/0.35)+0.03*lt/(b-a)})`});
+ document.getElementById('n1').textContent=Math.round(14*e((t-0.2)/0.9));
+ const d=e((t-3.3)/0.7);document.getElementById('n2').textContent=Math.round(14-12*d);const sh=(t>3.9&&t<4.5)?Math.sin(t*90)*14*(4.5-t)/0.6:0;document.getElementById('n2').style.transform=`translateX(${sh}px)`;
+ document.querySelectorAll('#s3 .row').forEach((r,k)=>{const p=e((t-5.8-k*0.55)/0.4);r.style.opacity=p;r.style.transform=`translateX(${(1-p)*-80}px)`});
+ document.getElementById('top').textContent=t<5.6?'Chandigarh, five years apart':t<9.6?'Who got how many seats':'Chandigarh MC Election 2026';
+ document.getElementById('bg').style.transform=`scale(${1+0.05*t/12.4})`};
+</script></body></html>
