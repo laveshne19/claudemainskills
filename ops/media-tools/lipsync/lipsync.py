@@ -9,6 +9,7 @@ from scipy import signal
 from scipy.io import wavfile
 D = os.path.dirname(os.path.abspath(__file__))
 SR, NFFT, HOP, NMEL = 16000, 800, 200, 80
+W_STD = float(os.environ.get("W_STD", 0.6)); GF_W = float(os.environ.get("GF_W", 0.9))
 EYE_LO, EYE_HI = float(os.environ.get("EYE_LO", -2)), float(os.environ.get("EYE_HI", -1))
 
 def mel_basis():
@@ -47,7 +48,7 @@ def main():
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-ar", str(SR), "-ac", "1", tmp], check=True)
     sr, a = wavfile.read(tmp); os.remove(tmp)
     a = a.astype(np.float32) / 32768.0
-    mel = melspec(a)
+    wav_f = a.copy(); mel = melspec(a)
     HD = "--hd" in sys.argv
     v25 = out + ".25.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-vf", "minterpolate=fps=25:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1", "-c:v", "libx264", "-crf", "10", v25], check=True)
@@ -79,7 +80,7 @@ def main():
         gf = ort.InferenceSession(os.path.join(D, "gfpgan_1.4.onnx"), so, providers=["CPUExecutionProvider"]); gname = gf.get_inputs()[0].name
         sc = OH / h; xo = (w * sc - OW) / 2
         yy, xx = np.mgrid[0:512, 0:512]; fm = np.clip(1.25 - np.sqrt(((xx - 256) / 150.0) ** 2 + ((yy - 275) / 195.0) ** 2), 0, 1)
-        fm = (cv2.GaussianBlur(np.clip(fm * 4, 0, 1).astype(np.float32), (0, 0), 12) * 0.9)[..., None]
+        fm = (cv2.GaussianBlur(np.clip(fm * 4, 0, 1).astype(np.float32), (0, 0), 12) * GF_W)[..., None]
         up = np.clip((305 - yy) / 45.0, 0, 1).astype(np.float32)[..., None]      # 1 above the nose, 0 below
         eyeD = []
     def emit(f, box):
@@ -102,6 +103,10 @@ def main():
         enc.stdin.write(np.ascontiguousarray(f).tobytes())
     mask = np.zeros((96, 96), np.float32); mask[50:, 5:91] = 1; mask = cv2.GaussianBlur(mask, (0, 0), 3); mask[60:90, 12:84] = 1; mask = mask[..., None]
     step = 80.0 / fps; B = 32
+    # speaking weight per frame: in pauses the mouth returns to the clip's own closed mouth
+    hop = SR / fps; rms = np.array([np.sqrt((wav_f[max(0, int((i - 1.0) * hop)):max(1, int((i + 2.0) * hop))] ** 2).mean() + 1e-12) if int((i - 1.0) * hop) < len(wav_f) else 0.0 for i in range(n)])
+    ref = np.percentile(rms, 90) + 1e-9; sp = np.clip((rms / ref - 0.04) / 0.10, 0, 1); sp = sp * sp * (3 - 2 * sp)
+    sp = np.maximum.reduce([sp, np.r_[sp[1:], sp[-1]], np.r_[sp[0], sp[:-1]] * 0.6]) if os.environ.get("GATE", "1") == "1" else np.ones(n)
     for s in range(0, n, B):
         idx = list(range(s, min(n, s + B))); crops, mels, meta = [], [], []
         for i in idx:
@@ -115,9 +120,9 @@ def main():
         c = np.array(crops, np.float32) / 255.0; mk = c.copy(); mk[:, 48:] = 0
         vin = np.concatenate([mk, c], 3).transpose(0, 3, 1, 2)
         feed = {"mel": np.array(mels)[:, None], "vid": vin}
-        g = (0.6 * sess.run(None, feed)[0] + 0.4 * sess2.run(None, feed)[0]).transpose(0, 2, 3, 1)   # sync model + sharper model
-        for (f, x1, y1, x2, y2), gi, ci in zip(meta, g, c):
-            bl = gi * mask + ci * (1 - mask)
+        g = (W_STD * sess.run(None, feed)[0] + (1 - W_STD) * sess2.run(None, feed)[0]).transpose(0, 2, 3, 1)   # sync model + sharper model
+        for (f, x1, y1, x2, y2), gi, ci, i in zip(meta, g, c, idx):
+            gi = gi * sp[i] + ci * (1 - sp[i]); bl = gi * mask + ci * (1 - mask)
             p = cv2.resize((np.clip(bl, 0, 1) * 255).astype(np.uint8), (x2 - x1, y2 - y1), interpolation=cv2.INTER_LANCZOS4)
             f[y1:y2, x1:x2] = p; emit(f, np.array([x1, y1, x2, y2], float))
     enc.stdin.close(); enc.wait(); os.remove(v25)
