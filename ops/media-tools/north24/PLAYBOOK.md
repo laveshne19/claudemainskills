@@ -90,3 +90,6 @@ Spell numbers and dates in words in "say". Every line comes from the article. Th
 `python3 /home/user/tools/lipsync/measure.py OUT.mp4 OUT.mp4.voice.wav` (lag within 40 ms) and look at a frame sheet.
 Needs the voice tool in the scratchpad tts folder and /home/user/tools/lipsync models; if either is missing,
 fall back to card/reel.js and say so.
+
+## Standing rule: MuAPI free models only
+Read /home/user/tools/RULES.md before any MuAPI call. Only zero-cost models, never spend credits (owner, 29 Dec 2026).
