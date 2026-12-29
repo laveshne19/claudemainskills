@@ -51,7 +51,8 @@ def main():
     wav_f = a.copy(); mel = melspec(a)
     HD = "--hd" in sys.argv
     v25 = out + ".25.mp4"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-vf", "minterpolate=fps=25:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1", "-c:v", "libx264", "-crf", "10", v25], check=True)
+    _c = cv2.VideoCapture(vid); _fps = _c.get(cv2.CAP_PROP_FPS); _c.release()       # clips already at 25 fps are left alone
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-vf", "null" if abs(_fps - 25) < 0.2 else "minterpolate=fps=25:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1", "-c:v", "libx264", "-crf", "10", v25], check=True)
     cap = cv2.VideoCapture(v25); fps = cap.get(cv2.CAP_PROP_FPS); frames = []
     while True:
         ok, f = cap.read()

@@ -3,7 +3,7 @@ spec: {"tag","strap","dateline","ticker":[other headlines],"lines":[{"say","kick
 Each line gets its own body-movement clip and camera framing; the wall screen behind her shows that line's panel."""
 import sys, os, json, subprocess, shutil, glob, numpy as np, cv2
 H = os.path.dirname(os.path.abspath(__file__)); TTS = "/tmp/claude-0/s/958839151456/scratchpad/tts"
-MOVES = {"point": ("move_point.mp4", 0.0), "screen": ("move_screen.mp4", 1.7), "hands": ("move_hands.mp4", 0.0)}
+MOVES = {"point": ("move_point_25.mp4", 0), "screen": ("move_screen_25.mp4", 54), "hands": ("move_hands_25.mp4", 0)}   # clips smoothed to 25 fps with tools/smooth; second value = first frame used
 MOVES = {k: v for k, v in MOVES.items() if os.path.exists(f"{H}/{v[0]}")}; ORDER = [k for k in ("point", "screen", "hands") if k in MOVES]
 ZOOM = [1.0, 1.0, 1.12]                                   # framing per line, cycles: wide, wide, closer
 spec = json.load(open(sys.argv[1])); out = os.path.abspath(sys.argv[2]); W = out + ".work"; os.makedirs(W, exist_ok=True)
@@ -47,14 +47,14 @@ def green(f):
 segf = []
 for i, l in enumerate(L):
     a, b = cuts[i], cuts[i + 1]; mv = l.get("move") if l.get("move") in MOVES else ORDER[i % len(ORDER)]; clip, st = MOVES[mv]
-    fr = rd(f"{H}/{clip}"); fr = fr[int(st * 16):]; pp = fr + fr[-2:0:-1]; n = int(round(b * 25)) - int(round(a * 25))
+    fr = rd(f"{H}/{clip}")[st:]; pp = fr + fr[-2:0:-1]; n = int(round(b * 25)) - int(round(a * 25))
     run("ffmpeg","-v","error","-y","-i",f"{W}/{i}.wav","-af",f"adelay={int((seg[i][0]-a)*1000)}:all=1,apad","-t",f"{b-a:.3f}","-ar","48000",f"{W}/a{i}.wav")
-    wr([pp[k % len(pp)] for k in range(int(np.ceil((b - a) * 16)) + 2)], f"{W}/b{i}.mp4", 16)
-    run("ffmpeg","-v","error","-y","-i",f"{W}/b{i}.mp4","-vf","minterpolate=fps=25:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,scale=1080:1920:flags=lanczos","-frames:v",str(n),"-c:v","libx264","-crf","12","-pix_fmt","yuv420p",f"{W}/h{i}.mp4")
+    wr([pp[k % len(pp)] for k in range(n + 2)], f"{W}/b{i}.mp4", 25)
+    run("ffmpeg","-v","error","-y","-i",f"{W}/b{i}.mp4","-vf","scale=1080:1920:flags=lanczos","-frames:v",str(n),"-c:v","libx264","-crf","12","-pix_fmt","yuv420p",f"{W}/h{i}.mp4")
     segf.append(n)
 run("ffmpeg","-v","error","-y",*sum([["-i", f"{W}/a{i}.wav"] for i in range(len(L))], []),"-filter_complex","".join(f"[{i}:a]" for i in range(len(L)))+f"concat=n={len(L)}:v=0:a=1,loudnorm=I=-15:TP=-1.5[a]","-map","[a]","-ar","48000",f"{W}/voice.wav")
 open(f"{W}/l.txt", "w").write("".join(f"file 'h{i}.mp4'\n" for i in range(len(L)))); run("ffmpeg","-v","error","-y","-f","concat","-safe","0","-i",f"{W}/l.txt","-c:v","libx264","-crf","14","-pix_fmt","yuv420p",f"{W}/base.mp4")
-MODE = os.environ.get("LIPSYNC", "muapi"); pres = None
+MODE = os.environ.get("LIPSYNC", "local"); pres = None   # default is the free local lip sync; muapi is paid and the owner said free only
 if MODE == "muapi":
     try: run("python3", "/home/user/tools/muapi/lipsync_muapi.py", f"{W}/base.mp4", f"{W}/voice.wav", f"{W}/sync.mp4", os.environ.get("MU_CAP", "0.60")); pres = rd(f"{W}/sync.mp4")
     except Exception as e: print("muapi lip sync not used:", e)

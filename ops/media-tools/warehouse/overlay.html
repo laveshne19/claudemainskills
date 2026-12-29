@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anek;src:url(anek.woff2)}*{box-sizing:border-box;margin:0}
+html,body{background:transparent}body{width:1080px;height:1920px;font-family:Anek,'Noto Sans Devanagari',sans-serif;color:#fff;overflow:hidden;position:relative}
+.sh{position:absolute;left:0;right:0;top:0;height:420px;background:linear-gradient(#000c,#0000)}.sh2{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(#0000,#000d 60%)}
+.top{position:absolute;top:130px;left:0;right:0;text-align:center}.top img{height:74px}.top div{font-size:26px;letter-spacing:5px;color:#d7dde2;margin-top:8px}
+#cap{position:absolute;left:60px;right:60px;bottom:420px;text-align:center}#cap .h{font-size:82px;font-weight:700;line-height:1.08;text-shadow:0 4px 18px #000}
+#cap .s{font-size:40px;color:#e4e8ec;margin-top:16px;text-shadow:0 3px 12px #000}#cap em{font-style:normal;color:#2ED3B0}
+#end{position:absolute;inset:0;background:#000d;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;padding:0 70px}
+#end img{height:130px}#end .n{font-size:34px;letter-spacing:8px;color:#d7dde2;margin:14px 0 50px}#end .h{font-size:76px;font-weight:700;line-height:1.1}
+#end .w{font-size:64px;font-weight:700;color:#2ED3B0;margin-top:46px}#end .u{font-size:40px;color:#e4e8ec;margin-top:14px}#end .l{width:240px;height:3px;background:#2ED3B0;margin:44px 0 0}
+</style></head><body><div class="sh"></div><div class="sh2"></div>
+<div class="top"><img src="logo.png"><div>NALANDA ENTERPRISES</div></div><div id="cap"></div>
+<div id="end"><img src="logo.png"><div class="n">NALANDA ENTERPRISES</div><div class="h">Bulk orders for dealers and retailers</div><div class="l"></div><div class="w">WhatsApp <STORE_NUMBER></div><div class="u">nalandaenterprises.com</div></div>
+<script>
+const S=SPEC, SEG=SEGS, e=x=>x<0?0:x>1?1:1-Math.pow(1-x,3), end=document.getElementById('end');
+window.setT=t=>{let i=-1;SEG.forEach(([a,b],k)=>{if(t>=a)i=k});const s=S.scenes[i]||{},x=t-(SEG[i]||[0])[0];
+ if(s.end){cap.innerHTML='';end.style.opacity=e(x/0.4)}else{end.style.opacity=0;cap.innerHTML=`<div class="h">${s.h||''}</div><div class="s">${s.s||''}</div>`;cap.style.opacity=Math.min(e(x/0.3),e((SEG[i][1]-t)/0.2));cap.style.transform=`translateY(${(1-e(x/0.35))*30}px)`}};
+</script></body></html>
