@@ -77,5 +77,5 @@ for i in range(len(L)):
         ov = cv2.imread(f"{W}/overlay/{min(f0 + k, no - 1):05d}.png", cv2.IMREAD_UNCHANGED).astype(np.float32); al = ov[..., 3:] / 255
         done.append(np.clip(o * (1 - al) + ov[..., :3] * al, 0, 255).astype(np.uint8))
     f0 += segf[i]
-wr(done, f"{W}/v.mp4", 25); run("ffmpeg","-v","error","-y","-i",f"{W}/v.mp4","-i",f"{W}/voice.wav","-c:v","libx264","-crf","18","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-movflags","+faststart","-shortest",out)
+wr(done, f"{W}/v.mp4", 25); run("ffmpeg","-v","error","-y","-i",f"{W}/v.mp4","-i",f"{W}/voice.wav","-c:v","libx264","-preset","slow","-crf","21","-maxrate","4500k","-bufsize","9000k","-profile:v","high","-level","4.0","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-movflags","+faststart","-shortest",out)
 shutil.copy(f"{W}/voice.wav", out + ".voice.wav"); shutil.rmtree(W); print("done", out, round(total, 2), json.dumps(seg))

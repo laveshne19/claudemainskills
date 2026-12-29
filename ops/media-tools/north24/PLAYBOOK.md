@@ -111,3 +111,10 @@ The owner connected accounts inside MuAPI. `GET https://api.muapi.ai/social/acco
 - Instagram north24_official: account_id <INSTAGRAM_ID> (0.02 USD). Composio already posts there for free, so use Composio first.
 - media_url is the staged public file address. Poll `GET /api/v1/predictions/<request_id>/result` until status is completed;
   the post link is in outputs. Log each paid call in /home/user/tools/muapi/spend.log.
+## Photo news card, big-channel style (added 29 Dec 2026)
+`node /home/user/tools/north24/card2/card.js spec.json OUT` -> OUT.jpg (1080x1350) and OUT_story.jpg.
+spec: {"photo": local file, "tag", "kicker" (yellow line), "headline" (white line), "credit"}. Hindi works (Mukta font).
+- Photo: only the article's own picture (the og:image on its north24.in page), downloaded from north24.in/media/.
+  Copy the credit from the page's figcaption (name and licence) into "credit". Never use another outlet's photo.
+- If the article's picture is a generic library image that has nothing to do with the story, use the text card (card/card.js).
+- Hindi headline and description: the same slug under https://north24.in/hi/<slug>/.
