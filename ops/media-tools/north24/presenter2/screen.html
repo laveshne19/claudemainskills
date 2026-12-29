@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anek;src:url(anek.woff2)}*{box-sizing:border-box;margin:0}
+body{width:680px;height:800px;font-family:Anek,sans-serif;color:#fff;overflow:hidden;position:relative;background:linear-gradient(160deg,#0B1B4D,#071033 60%,#0A0F26)}
+#sweep{position:absolute;top:-200px;left:0;width:260px;height:1200px;background:linear-gradient(90deg,#ffffff00,#ffffff14,#ffffff00);transform:rotate(18deg)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:68px 68px}
+.hd{position:absolute;top:0;left:0;right:0;height:92px;background:#E8195F;display:flex;align-items:center;padding:0 26px;gap:14px}
+.hd img{width:60px;height:60px;background:#fff;border-radius:50%}.hd b{font-size:40px}.hd span{margin-left:auto;font-size:28px;font-weight:600;text-transform:uppercase;letter-spacing:1px}
+.card{position:absolute;left:34px;right:150px;top:150px;opacity:0}
+.kick{font-size:28px;color:#19CFA0;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:14px}
+.t{font-size:66px;font-weight:700;line-height:1.08}.b{font-size:38px;color:#C9D3EE;margin-top:20px;line-height:1.25}
+.big{font-size:170px;font-weight:700;color:#19CFA0;line-height:.95;margin-bottom:8px}
+.bar{position:absolute;left:34px;bottom:120px;height:8px;width:420px;background:#ffffff22;border-radius:8px}#pr{height:100%;width:0;background:#19CFA0;border-radius:8px}
+.ft{position:absolute;left:34px;bottom:54px;font-size:28px;color:#9FB0DC}
+</style></head><body><div class="grid"></div><div id="sweep"></div>
+<div class="hd"><img src="logo.png"><b>North 24</b><span id="tag"></span></div><div id="cards"></div>
+<div class="bar"><div id="pr"></div></div><div class="ft">north24.in</div>
+<script>
+const S=SPEC, SEG=SEGS, e=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);tag.textContent=S.tag;
+S.lines.forEach((l,i)=>{const d=document.createElement('div');d.className='card';d.id='c'+i;
+ d.innerHTML=l.end?`<img src="logo.png" style="width:150px;height:150px;background:#fff;border-radius:50%"><div class="t" style="margin-top:20px">Follow<br>North 24</div><div class="b" style="color:#19CFA0;font-weight:700;font-size:48px">north24.in</div>`:`<div class="kick">${l.kick||''}</div>`+(l.big?`<div class="big">${l.big}</div>`:'')+`<div class="t">${l.title||''}</div>`+(l.body?`<div class="b">${l.body}</div>`:'');cards.appendChild(d)});
+const TOTAL=__DUR__;
+window.setT=t=>{sweep.style.left=(((t*90)%1100)-300)+'px';pr.style.width=Math.min(100,t/TOTAL*100)+'%';
+ S.lines.forEach((l,i)=>{const c=document.getElementById('c'+i),a=SEG[i][0]-0.15,b=i+1<SEG.length?SEG[i+1][0]-0.15:TOTAL+1,x=t-a;
+  c.style.opacity=(x<0||t>=b)?0:Math.min(e(x/0.3),e((b-t)/0.15));c.style.transform=`translateX(${(1-e(x/0.35))*60}px)`})};
+</script></body></html>

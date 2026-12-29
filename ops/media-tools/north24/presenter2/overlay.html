@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anek;src:url(anek.woff2)}*{box-sizing:border-box;margin:0}
+html,body{background:transparent}body{width:1080px;height:1920px;font-family:Anek,sans-serif;color:#0B1436;overflow:hidden;position:relative}
+.fade{position:absolute;left:0;right:0;bottom:0;height:330px;background:linear-gradient(#ffffff00,#ffffff8c)}
+.top{position:absolute;top:118px;left:40px;display:flex;align-items:center;gap:14px;background:#fff;border-radius:60px;padding:10px 30px 10px 12px;box-shadow:0 6px 22px #0b143630}
+.top img{width:70px;height:70px}.top b{font-size:44px}
+#cap{position:absolute;left:50px;right:50px;bottom:520px;text-align:center}
+#cap span{display:inline-block;background:#ffffffee;border-radius:22px;padding:14px 30px;font-size:50px;font-weight:700;line-height:1.2;box-shadow:0 8px 26px #0b143630}#cap em{font-style:normal;color:#E8195F}
+.lower{position:absolute;left:0;right:0;bottom:392px;height:100px;display:flex;align-items:center;background:#fff;border-top:5px solid #E8195F;box-shadow:0 -6px 24px #0b143622}
+.lower b{background:#E8195F;color:#fff;height:100%;display:flex;align-items:center;padding:0 28px;font-size:34px;text-transform:uppercase;white-space:nowrap}
+.lower span{padding-left:22px;font-size:36px;font-weight:700;white-space:nowrap;overflow:hidden}
+.tick{position:absolute;left:0;right:0;bottom:330px;height:62px;background:#0B1436;color:#fff;overflow:hidden;display:flex;align-items:center}
+.tick i{font-style:normal;background:#19CFA0;color:#06223a;font-weight:700;height:100%;display:flex;align-items:center;padding:0 20px;font-size:27px;z-index:2;position:relative}
+#tk{position:absolute;left:0;white-space:nowrap;font-size:29px;font-weight:600}#tk s{text-decoration:none;color:#19CFA0;padding:0 22px}
+.foot{position:absolute;left:0;right:0;bottom:282px;text-align:center;font-size:25px;color:#42507c}
+</style></head><body><div class="fade"></div>
+<div class="top"><img src="logo.png"><b>North 24</b></div><div id="cap"></div>
+<div class="lower"><b id="lt"></b><span id="ls"></span></div>
+<div class="tick"><i>MORE NEWS</i><div id="tk"></div></div><div class="foot" id="foot"></div>
+<script>
+const S=SPEC, SEG=SEGS;lt.textContent=S.tag;ls.textContent=S.strap;foot.textContent=S.dateline;
+tk.innerHTML=(S.ticker||[]).concat(S.ticker||[]).map(x=>x+'<s>●</s>').join('');
+window.setT=t=>{let cur=-1;SEG.forEach(([a,b],i)=>{if(t>=a-0.05)cur=i});
+ cap.innerHTML=cur>=0&&t<=SEG[cur][1]+0.25&&S.lines[cur].cap?`<span>${S.lines[cur].cap}</span>`:'';tk.style.left=(230-t*120)+'px'};
+</script></body></html>

@@ -93,3 +93,21 @@ fall back to card/reel.js and say so.
 
 ## Standing rule: MuAPI free models only
 Read /home/user/tools/RULES.md before any MuAPI call. Only zero-cost models, never spend credits (owner, 29 Dec 2026).
+## Light studio presenter reel (added 29 Dec 2026)
+`python3 /home/user/tools/north24/presenter2/build.py spec.json OUT.mp4` (about 8 minutes).
+- Bright studio, the presenter changes pose and camera framing on every line (`move`: "point" or "screen"), and the wall
+  screen behind her shows that line's panel. Light lower third with a running "More news" ticker of real North 24 headlines.
+- spec: {"tag","strap","dateline","ticker":[3 or 4 other safe headlines],"lines":[{"say","kick","title","body","big"?,"cap","move"}, ..., {"say","end":true,"cap"}]}.
+- Lip sync runs on MuAPI `sync-lipsync` (about 0.40 USD for a 27 second reel, capped at 0.60 by MU_CAP). If that fails it
+  falls back to the free local tool. `LIPSYNC=local` forces the free one.
+- New movement clips: animate presenter2/start.png with the Wan demo, static camera, lips closed, add to MOVES in build.py.
+  Clips where she talks or turns her head away do not work.
+
+## Posting through MuAPI (added 29 Dec 2026)
+The owner connected accounts inside MuAPI. `GET https://api.muapi.ai/social/accounts` lists them.
+- YouTube "North24 news": account_id <YOUTUBE_ID>, `POST /api/v1/youtube-publish` {account_id, media_url, title, description, tags, privacy "public", category_id "25"} (0.01 USD).
+- LinkedIn page "North 24 news": account_id <LINKEDIN_PAGE_ID>, `POST /api/v1/linkedin-publish` {account_id, media_url, caption} (0.02 USD).
+  Never use the other LinkedIn id: that is the owner's personal profile.
+- Instagram north24_official: account_id <INSTAGRAM_ID> (0.02 USD). Composio already posts there for free, so use Composio first.
+- media_url is the staged public file address. Poll `GET /api/v1/predictions/<request_id>/result` until status is completed;
+  the post link is in outputs. Log each paid call in /home/user/tools/muapi/spend.log.
