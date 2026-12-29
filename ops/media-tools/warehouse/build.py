@@ -9,8 +9,11 @@ def fps_of(p):
     a, b = subprocess.run(["ffprobe","-v","error","-select_streams","v","-show_entries","stream=avg_frame_rate","-of","csv=p=0",p],capture_output=True,text=True).stdout.strip().split("/"); return float(a) / float(b)
 def dur(p): return float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p],capture_output=True,text=True).stdout)
 v, lang = S.get("voice", ["af_heart", "en-us"]); seg = []; t = 0.0; fl = []; ins = []
+if v == "chatterbox":                                     # natural voice, runs on this machine (tools/voice/cb_local.py)
+    json.dump([{"text": s["say"], "lang": lang, "out": f"{W}/{i}.wav", "seed": S.get("seed", 7), "exaggeration": S.get("exaggeration", 0.5)} for i, s in enumerate(S["scenes"])], open(f"{W}/jobs.json", "w"), ensure_ascii=False)
+    run("/home/user/tools/voice/cbenv/bin/python", "/home/user/tools/voice/cb_local.py", f"{W}/jobs.json", env={**os.environ, "HF_HUB_DISABLE_XET": "1"}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 for i, s in enumerate(S["scenes"]):
-    run("python3", "say.py", v, lang, str(S.get("speed", 1.0)), f"{W}/{i}.wav", s["say"], cwd=TTS, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if v != "chatterbox": run("python3", "say.py", v, lang, str(S.get("speed", 1.0)), f"{W}/{i}.wav", s["say"], cwd=TTS, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     d = max(dur(f"{W}/{i}.wav") + s.get("gap", 0.55), s.get("min", 0)); seg.append([round(t, 3), round(t + d, 3)]); ins += ["-i", f"{W}/{i}.wav"]; fl.append(f"[{i}:a]adelay={int((t+0.2)*1000)}:all=1[a{i}]"); t += d
 total = t + 0.6; seg[-1][1] = round(total, 3)
 run("ffmpeg","-v","error","-y",*ins,"-filter_complex",";".join(fl)+";"+"".join(f"[a{i}]" for i in range(len(seg)))+f"amix=inputs={len(seg)}:normalize=0,loudnorm=I=-15:TP=-1.5,apad[a]","-map","[a]","-t",f"{total:.3f}","-ar","48000",f"{W}/voice.wav")
@@ -38,4 +41,4 @@ html = open(f"{H}/overlay.html").read().replace("SPEC", json.dumps(S), 1).replac
 rec = open("/home/user/tools/north24/presenter2/rec.js").read().replace("*25", "*30").replace("f/25", "f/30"); open(f"{H}/_rec30.js", "w").write(rec)
 run("node", f"{H}/_rec30.js", f"{H}/_run.html", f"{W}/ov", f"{total:.3f}", "1080", "1920")
 run("ffmpeg","-v","error","-y","-i",f"{W}/base.mp4","-framerate","30","-i",f"{W}/ov/%05d.png","-i",f"{W}/voice.wav","-i",f"{W}/music.wav","-filter_complex",f"[0:v][1:v]overlay=0:0:format=auto[v];[3:a]volume={S.get("music_vol", 0.2)}[m];[2:a][m]amix=inputs=2:normalize=0[a]","-map","[v]","-map","[a]","-t",f"{total:.3f}","-c:v","libx264","-preset","slow","-crf","21","-maxrate","4500k","-bufsize","9000k","-profile:v","high","-level","4.0","-r","30","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-movflags","+faststart",out)   # light enough to play smoothly on any phone
-shutil.rmtree(W); print("done", out, round(total, 2), json.dumps(seg))
+shutil.copy(f"{W}/voice.wav", out + ".voice.wav"); shutil.rmtree(W); print("done", out, round(total, 2), json.dumps(seg))
