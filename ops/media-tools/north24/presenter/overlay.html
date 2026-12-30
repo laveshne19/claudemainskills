@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anek;src:url(anek.woff2)}*{box-sizing:border-box;margin:0}
+html,body{background:transparent}body{width:1080px;height:1920px;font-family:Anek,sans-serif;color:#fff;overflow:hidden;position:relative}
+.shade{position:absolute;left:0;right:0;top:0;height:330px;background:linear-gradient(#05070Fee,#05070F00)}
+.shade2{position:absolute;left:0;right:0;bottom:0;height:640px;background:linear-gradient(#05070F00,#05070Ff2 55%)}
+.top{position:absolute;top:150px;left:54px;right:54px;display:flex;align-items:center;gap:16px}
+.top img{width:88px;height:88px}.brand{font-size:54px;font-weight:700;text-shadow:0 2px 10px #000}
+.tag{margin-left:auto;background:#E8195F;border-radius:40px;padding:9px 28px;font-size:31px;font-weight:600;text-transform:uppercase}
+.panel{position:absolute;left:452px;top:300px;width:590px;background:#0B1436f2;border:2px solid #2A3A75;border-left:10px solid #19CFA0;border-radius:22px;padding:30px 30px 34px;opacity:0;box-shadow:0 14px 40px #0009}
+.panel .t{font-size:58px;font-weight:700;line-height:1.12}.panel .b{font-size:36px;color:#C9D3EE;margin-top:14px;line-height:1.25}
+.panel .big{font-size:150px;font-weight:700;color:#19CFA0;line-height:1}
+#cap{position:absolute;left:60px;right:60px;bottom:470px;text-align:center;font-size:52px;font-weight:700;line-height:1.22;text-shadow:0 3px 14px #000,0 0 4px #000}
+.lower{position:absolute;left:0;right:0;bottom:330px;height:84px;display:flex;align-items:center;background:#0B1436;border-top:2px solid #24325E;border-bottom:2px solid #24325E}
+.lower b{background:#E8195F;height:100%;display:flex;align-items:center;padding:0 26px;font-size:32px;text-transform:uppercase}.lower span{padding-left:22px;font-size:32px;font-weight:600;white-space:nowrap;overflow:hidden}
+.foot{position:absolute;left:40px;right:40px;bottom:270px;text-align:center;font-size:26px;color:#9FB0DC}
+</style></head><body><div class="shade"></div><div class="shade2"></div>
+<div class="top"><img src="logo.png"><div class="brand">North 24</div><div class="tag" id="tag"></div></div>
+<div id="panels"></div><div id="cap"></div>
+<div class="lower"><b id="lt"></b><span id="ls"></span></div><div class="foot" id="foot"></div>
+<script>
+const S=SPEC, SEG=SEGS, e=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+tag.textContent=S.tag;lt.textContent=S.tag;ls.textContent=S.strap;foot.textContent=S.dateline;
+S.lines.forEach((l,i)=>{const d=document.createElement('div');d.className='panel';d.id='p'+i;
+ d.innerHTML=l.end?`<div style="text-align:center"><img src="logo.png" style="width:130px;height:130px"><div class="t" style="margin-top:12px">Follow North 24</div><div class="b" style="color:#19CFA0;font-size:54px;font-weight:700">north24.in</div></div>`:(l.big?`<div class="big">${l.big}</div>`:'')+`<div class="t">${l.title||''}</div>`+(l.body?`<div class="b">${l.body}</div>`:'');panels.appendChild(d)});
+window.TOTAL=SEG[SEG.length-1][1]+0.6;
+window.setT=t=>{let cur=-1;SEG.forEach(([a,b],i)=>{if(t>=a-0.05)cur=i});
+ S.lines.forEach((l,i)=>{const p=document.getElementById('p'+i),a=SEG[i][0],b=i+1<SEG.length?SEG[i+1][0]:window.TOTAL+1,lt2=t-a;
+  const o=(lt2<0||t>=b)?0:Math.min(e(lt2/0.28),e((b-t)/0.18));p.style.opacity=o;p.style.transform=`translateY(${(1-e(lt2/0.3))*26}px) scale(${0.96+0.04*e(lt2/0.3)})`});
+ cap.innerHTML=cur>=0&&t<=SEG[cur][1]+0.25?(S.lines[cur].cap||''):''};
+</script></body></html>

@@ -1,0 +1,68 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anek;src:url(anek.woff2)}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;background:transparent;font-family:Anek,sans-serif;color:#fff;overflow:hidden}
+.shade{position:absolute;left:0;right:0;top:0;height:230px;background:linear-gradient(#050A1Cee,#050A1C00)}
+.shadeb{position:absolute;left:0;right:0;bottom:0;height:560px;background:linear-gradient(#050A1C00,#050A1Cf2 55%)}
+.top{position:absolute;top:44px;left:40px;right:40px;display:flex;align-items:center;gap:16px}
+.top img{width:84px;height:84px}.brand{font-size:50px;font-weight:700}
+.live{margin-left:auto;background:#E8195F;border-radius:40px;padding:8px 26px;font-size:30px;font-weight:600;letter-spacing:.5px}
+.panel{position:absolute;left:452px;top:176px;width:600px;height:760px}
+.sc{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
+.box{background:#0B1230e8;border:2px solid #2A3A75;border-radius:26px;padding:24px 28px;box-shadow:0 18px 50px #000a}
+.k{font-size:30px;color:#9FB0DC;font-weight:500}
+h1{font-size:70px;line-height:1.08;font-weight:700}h2{font-size:44px;font-weight:700;line-height:1.15}
+.row{display:flex;align-items:center;justify-content:space-between;opacity:0}
+.row .p{font-size:50px;font-weight:600}.row .n{font-size:104px;font-weight:700;line-height:1}
+.bar{height:16px;border-radius:8px;background:#1D2A52;overflow:hidden;margin-top:6px}.fill{height:100%;border-radius:8px;width:0}
+.bjp{background:#FF8A1F}.inc{background:#2FA8FF}.aap{background:#19CFA0}.c-bjp{color:#FF8A1F}.c-inc{color:#2FA8FF}.c-aap{color:#19CFA0}
+.pill{display:inline-block;background:#1D2A52;border-radius:18px;padding:8px 20px;font-size:30px;margin-right:10px;opacity:0}
+.cmp{display:grid;grid-template-columns:1.5fr .8fr .5fr .9fr;align-items:center;font-size:46px;font-weight:600;opacity:0}
+.cmp .o{color:#9FB0DC;text-align:center}.cmp .a{text-align:center;color:#9FB0DC;font-size:38px}.cmp .nw{text-align:right;font-size:92px;font-weight:700;line-height:1.05}
+.card{border-left:10px solid;opacity:0}.card .w{font-size:30px;color:#9FB0DC}.card .n{font-size:46px;font-weight:700;line-height:1.15}.card .m{font-size:32px;color:#D5DCF2}
+.cap{position:absolute;left:60px;right:60px;bottom:250px;text-align:center;font-size:54px;font-weight:700;line-height:1.2;text-shadow:0 3px 14px #000,0 0 4px #000}
+.cap b{color:#FFD23F;font-weight:700}
+.lt{position:absolute;left:0;right:0;bottom:120px;height:92px;display:flex;align-items:stretch;font-size:34px;font-weight:600}
+.lt .a{background:#E8195F;padding:0 26px;display:flex;align-items:center}.lt .b{background:#0B1230f2;flex:1;padding:0 24px;display:flex;align-items:center;border-top:2px solid #2A3A75;border-bottom:2px solid #2A3A75}
+.foot{position:absolute;bottom:52px;left:40px;right:40px;font-size:25px;color:#B6C2E4;text-align:center}
+#end{position:absolute;left:452px;top:420px;width:600px;opacity:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 28px}
+</style></head><body>
+<div class="shade"></div><div class="shadeb"></div>
+<div class="top"><img src="logo.png"><div class="brand">North 24</div><div class="live">ELECTION RESULTS</div></div>
+<div class="panel">
+<div class="sc" id="s1"><div class="box"><div class="k">Chandigarh MC Election 2026</div><h1 style="margin-top:8px">Who got<br>how many<br>seats?</h1><div class="k" style="margin-top:14px">35 wards · 18 for a majority</div></div></div>
+<div class="sc" id="s2"><div class="box"><h2>Results so far</h2><div style="margin:10px 0 6px"><span class="pill" data-c="declared">31 of 35 wards declared</span></div>
+<div class="row" data-c="bjp"><span class="p">BJP</span><span class="n c-bjp" data-n="17">0</span></div><div class="bar"><div class="fill bjp" data-w="17" data-c="bjp"></div></div>
+<div class="row" data-c="inc" style="margin-top:14px"><span class="p">Congress</span><span class="n c-inc" data-n="12">0</span></div><div class="bar"><div class="fill inc" data-w="12" data-c="inc"></div></div>
+<div class="row" data-c="aap" style="margin-top:14px"><span class="p">AAP</span><span class="n c-aap" data-n="2">0</span></div><div class="bar"><div class="fill aap" data-w="2" data-c="aap"></div></div></div></div>
+<div class="sc" id="s3"><div class="box"><h2>2021 vs 2026</h2><div class="k" style="margin:4px 0 12px">2026 figures are for 31 declared wards</div>
+<div class="cmp" data-c="bjp"><span>BJP</span><span class="o">12</span><span class="a">→</span><span class="nw c-bjp">17</span></div>
+<div class="cmp" data-c="inc"><span>Congress</span><span class="o">8</span><span class="a">→</span><span class="nw c-inc">12</span></div>
+<div class="cmp" data-c="aap"><span>AAP</span><span class="o">14</span><span class="a">→</span><span class="nw c-aap">2</span></div></div></div>
+<div class="sc" id="s4">
+<div class="box card" style="border-left-color:#FF8A1F" data-c="w1"><div class="w">Ward 1 · BJP</div><div class="n">Gurvinder Singh</div><div class="m">Won by 1,468 votes</div></div>
+<div class="box card" style="border-left-color:#FF8A1F" data-c="w2"><div class="w">Ward 2 · BJP</div><div class="n">Won by just 5 votes</div><div class="m">The closest contest</div></div>
+<div class="box card" style="border-left-color:#2FA8FF" data-c="w9"><div class="w">Ward 9 · Congress</div><div class="n">Sumeri Lal</div></div>
+<div class="box card" style="border-left-color:#19CFA0" data-c="w30"><div class="w">Ward 30 · AAP</div><div class="n">Satnam Kaur</div></div></div>
+<div class="sc" id="s5">
+<div class="box card" style="border-left-color:#FF8A1F" data-c="maj"><div class="w">Majority mark: 18</div><div class="n">BJP and Akali Dal alliance at 18</div><div class="m">As per media reports</div></div>
+<div class="box card" style="border-left-color:#E8195F" data-c="rep"><div class="w">Ward 19</div><div class="n">Re-poll at one booth today</div></div>
+<div class="box card" style="border-left-color:#19CFA0" data-c="turn"><div class="w">Turnout</div><div class="n">75% <span style="font-size:30px;color:#9FB0DC;font-weight:500">· 60.45% in 2021</span></div></div></div>
+</div>
+<div class="cap" id="cap"></div>
+<div class="lt"><div class="a">CHANDIGARH</div><div class="b">Municipal Corporation Election 2026</div></div>
+<div class="foot">Updated 27 Dec 2026, 10:21 am · Source: North 24 live election page</div>
+<div id="end" class="box"><img src="logo.png" style="width:150px;height:150px;margin-bottom:18px"><div style="font-size:52px;font-weight:700;line-height:1.15">Every ward.<br>Every update.</div><div style="font-size:76px;font-weight:700;color:#19CFA0;margin-top:14px">north24.in</div></div>
+<script>
+const SEG=SEGS, CUES=CUESJ, CAPS=CAPSJ, ENDAT=ENDT;
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+window.TOTAL=SEG[SEG.length-1][1];
+window.setT=t=>{SEG.slice(0,5).forEach(([a,b],i)=>{const el=document.getElementById('s'+(i+1)),lt=t-a,d=b-a;
+ el.style.opacity=(lt<0||lt>d)?0:Math.min(ease(lt/0.35),ease((d-lt)/0.25));
+ el.querySelectorAll('[data-c]').forEach(n=>{const at=CUES[i][n.dataset.c];const p=ease((lt-at)/0.45);
+  if(n.classList.contains('fill')){n.style.width=(+n.dataset.w/18*100*ease((lt-at)/1.0))+'%'}else{n.style.opacity=p;n.style.transform=`translateX(${(1-p)*50}px) scale(${0.96+0.04*p})`;
+   const num=n.querySelector('[data-n]');if(num)num.textContent=Math.round(+num.dataset.n*ease((lt-at)/1.0))}})});
+ const c=CAPS.find(c=>t>=c[0]&&t<c[1]);const cap=document.getElementById('cap');cap.innerHTML=c?c[2]:'';cap.style.opacity=t>=ENDAT?0:1;
+ const e=ease((t-ENDAT-0.3)/0.45),en=document.getElementById('end');en.style.opacity=e;en.style.transform=`scale(${0.94+0.06*e})`;
+};
+</script></body></html>

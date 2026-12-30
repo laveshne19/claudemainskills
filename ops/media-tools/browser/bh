@@ -1,0 +1,11 @@
+#!/bin/bash
+# browser-harness for this cloud container: starts a headless Chromium (through the session proxy) once, then runs the harness on it.
+# Usage: /home/user/tools/browser/bh <<'PY' ... PY     Telemetry and recordings are off.
+export BH_TELEMETRY=0 ANONYMIZED_TELEMETRY=false BH_RECORD=0 BH_HOME=/home/user/tools/browser/home
+PORT=9333; CH=/opt/pw-browsers/chromium
+if ! curl -s -m 3 http://127.0.0.1:$PORT/json/version >/dev/null; then
+  nohup "$CH" --headless=new --no-sandbox --disable-gpu --remote-debugging-port=$PORT --remote-allow-origins='*' --user-data-dir=/home/user/tools/browser/profile --window-size=1366,900 ${HTTPS_PROXY:+--proxy-server=$HTTPS_PROXY} about:blank >/home/user/tools/browser/chrome.log 2>&1 &
+  for i in $(seq 1 30); do curl -s -m 2 http://127.0.0.1:$PORT/json/version >/dev/null && break; sleep 0.5; done
+fi
+export BU_CDP_URL=http://127.0.0.1:$PORT
+exec /home/user/tools/browser/bhenv/bin/browser-harness "$@"
