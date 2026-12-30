@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /home/user/tools/headroom/hrenv/bin/python /home/user/tools/headroom/hr.py 2>&1
