@@ -45,13 +45,13 @@ what it cost. Do not run it in bulk without asking.
 
 ## Accounts (checked 28 Dec 2026)
 
-- Facebook: Composio account `<FACEBOOK_ACCOUNT>` manages three Pages. North 24 is **North24.in**, page id
-  `<NORTH24_PAGE_ID>`. The same sign-in also manages Nalanda Enterprises (`<PAGE_ID_2>`) and gogadget.co.in
-  (`<PAGE_ID_3>`): always pass the page id explicitly and never post North 24 content to the others.
+- Facebook: Composio account `facebook_percur-jayesh` manages three Pages. North 24 is **North24.in**, page id
+  `1573911309140725`. The same sign-in also manages Nalanda Enterprises (`104877041658614`) and gogadget.co.in
+  (`566023523256932`): always pass the page id explicitly and never post North 24 content to the others.
 - Instagram: no North 24 account is connected. Every Composio Instagram connection, including the one aliased
   "north24", resolves to `nalanda_enterprises`. Check `user_info.username` before any North 24 Instagram post.
 - Website: `POST https://north24.in/desk/api/media` with the `X-Desk-Key` network secret (not saved as of 28 Dec).
-- First Facebook post: alliance at 18 poster, post id `<NORTH24_PAGE_ID>`.
+- First Facebook post: alliance at 18 poster, post id `1573911309140725_122093812893612484`.
 
 ## Election figures (28 Dec 2026)
 
@@ -69,10 +69,10 @@ Tools in `/home/user/tools/north24/card/`:
   spec: {"tag", "headline" (short), "sub", "dateline", and optional "big" + "big_label" for one key number}.
 - Log every post in `/home/user/reels/north24/posted/log.jsonl` and never repeat a slug.
 
-Accounts: Instagram `<NORTH24_INSTAGRAM_ACCOUNT>` (must resolve to `north24_official`), Facebook
-`<FACEBOOK_ACCOUNT>` with page_id `<NORTH24_PAGE_ID>`. YouTube `<YOUTUBE_ACCOUNT>` is the channel "North24 news" (id <CHANNEL_ID>, confirmed 28 Dec from the connection record). Uploads failed on 28 Dec because the shared daily upload quota of the connector was used up; try once per reel run. Old note: channel not yet
+Accounts: Instagram `instagram_thrive-begrim` (must resolve to `north24_official`), Facebook
+`facebook_percur-jayesh` with page_id `1573911309140725`. YouTube `youtube_amble-boa` is the channel "North24 news" (id UCiY06B5MM7murnqE-t8jn-Q, confirmed 28 Dec from the connection record). Uploads failed on 28 Dec because the shared daily upload quota of the connector was used up; try once per reel run. Old note: channel not yet
 verified (API quota was exhausted on 28 Dec); verify the channel name before the first upload.
-LinkedIn `<LINKEDIN_ACCOUNT>` is the owner's personal profile and has no company page access: do not
+LinkedIn `linkedin_ental-rach` is the owner's personal profile and has no company page access: do not
 post news there.
 
 Story choice: prefer Chandigarh, Punjab, Haryana, Himachal, J&K, Delhi, then big national stories.
@@ -93,6 +93,7 @@ fall back to card/reel.js and say so.
 
 ## Standing rule: MuAPI free models only
 Read /home/user/tools/RULES.md before any MuAPI call. Only zero-cost models, never spend credits (owner, 29 Dec 2026).
+
 ## Light studio presenter reel (added 29 Dec 2026)
 `python3 /home/user/tools/north24/presenter2/build.py spec.json OUT.mp4` (about 8 minutes).
 - Bright studio, the presenter changes pose and camera framing on every line (`move`: "point" or "screen"), and the wall
@@ -105,12 +106,13 @@ Read /home/user/tools/RULES.md before any MuAPI call. Only zero-cost models, nev
 
 ## Posting through MuAPI (added 29 Dec 2026)
 The owner connected accounts inside MuAPI. `GET https://api.muapi.ai/social/accounts` lists them.
-- YouTube "North24 news": account_id <YOUTUBE_ID>, `POST /api/v1/youtube-publish` {account_id, media_url, title, description, tags, privacy "public", category_id "25"} (0.01 USD).
-- LinkedIn page "North 24 news": account_id <LINKEDIN_PAGE_ID>, `POST /api/v1/linkedin-publish` {account_id, media_url, caption} (0.02 USD).
-  Never use the other LinkedIn id: that is the owner's personal profile.
-- Instagram north24_official: account_id <INSTAGRAM_ID> (0.02 USD). Composio already posts there for free, so use Composio first.
+- YouTube "North24 news": account_id 2369, `POST /api/v1/youtube-publish` {account_id, media_url, title, description, tags, privacy "public", category_id "25"} (0.01 USD).
+- LinkedIn page "North 24 news": account_id 2372, `POST /api/v1/linkedin-publish` {account_id, media_url, caption} (0.02 USD).
+  Never use 2371: that is the owner's personal profile.
+- Instagram north24_official: account_id 2370 (0.02 USD). Composio already posts there for free, so use Composio first.
 - media_url is the staged public file address. Poll `GET /api/v1/predictions/<request_id>/result` until status is completed;
   the post link is in outputs. Log each paid call in /home/user/tools/muapi/spend.log.
+
 ## Photo news card, big-channel style (added 29 Dec 2026)
 `node /home/user/tools/north24/card2/card.js spec.json OUT` -> OUT.jpg (1080x1350) and OUT_story.jpg.
 spec: {"photo": local file, "tag", "kicker" (yellow line), "headline" (white line), "credit"}. Hindi works (Mukta font).
@@ -118,3 +120,9 @@ spec: {"photo": local file, "tag", "kicker" (yellow line), "headline" (white lin
   Copy the credit from the page's figcaption (name and licence) into "credit". Never use another outlet's photo.
 - If the article's picture is a generic library image that has nothing to do with the story, use the text card (card/card.js).
 - Hindi headline and description: the same slug under https://north24.in/hi/<slug>/.
+
+## Two chats post to the same accounts (added 30 Dec 2026)
+The North 24 website chat also posts reels to North 24 Instagram, Facebook and YouTube, and its posts are not in
+posted/log.jsonl. Before picking a story, read the recent Instagram media list (INSTAGRAM_GET_IG_USER_MEDIA, account
+instagram_thrive-begrim, limit 15, fields id,caption,timestamp) and skip any story or same-day event already there.
+On 30 Dec it covered the Himachal snowfall and the Delhi cold wave: skip other stories on those two events that day.
